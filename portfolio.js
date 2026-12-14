@@ -122,15 +122,16 @@
     window.bootstrap.Modal.getOrCreateInstance(modal).show();
   }
 
-  // Kliknięcie jest przypięte bezpośrednio do przycisku ZOBACZ.
-  // Stop propagation zapobiega jednoczesnemu uruchomieniu zmiany karty.
-  stage.querySelectorAll('.btn-view').forEach((button) => {
-    button.addEventListener('click', (event) => {
-      event.preventDefault();
-      event.stopPropagation();
-      openPreview(button);
-    });
-  });
+  // Obsługa w fazie capture na dokumencie: kliknięcie jest przechwytywane
+  // zanim jakikolwiek handler karuzeli lub Bootstrap zmieni stan karty.
+  document.addEventListener('click', (event) => {
+    const button = event.target instanceof Element ? event.target.closest('.btn-view') : null;
+    if (!button || !stage.contains(button)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    event.stopImmediatePropagation();
+    openPreview(button);
+  }, true);
 
   // Kliknięcie w samą kartę (poza przyciskiem) wybiera ją / odsłania CTA na dotyku.
   stage.addEventListener('click', (event) => {
