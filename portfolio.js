@@ -70,23 +70,34 @@
     item.dataset.index = String(index);
     item.dataset.position = 'hidden';
 
-    // Miniatury pionowe zachowują cały projekt; ich tło wypełnia ramkę
-    // miękką kopią tego samego obrazu, zamiast ucinać ważną część grafiki.
+    // Dwie długie plansze (logo szkoły i Wings) mają w karuzeli
+    // pokazywać wykadrowany, centralny fragment. Pełny plik pozostaje
+    // przypisany do data-src przycisku i otwiera się dopiero w podglądzie.
     const thumbnail = item.querySelector('.portfolio-card img');
     if (thumbnail) {
-      const detectThumbnailShape = () => {
-        if (!thumbnail.naturalWidth || !thumbnail.naturalHeight) return;
-        if (thumbnail.naturalHeight > thumbnail.naturalWidth) {
-          item.classList.add('portfolio-3d-item--portrait');
-          const card = item.querySelector('.portfolio-card');
-          if (card) {
-            const imageUrl = thumbnail.currentSrc || thumbnail.src;
-            card.style.setProperty('--portfolio-thumbnail-bg', 'url("' + imageUrl + '")');
+      const thumbnailPath = (thumbnail.getAttribute('src') || '').split('?')[0];
+      const isCenterCropThumbnail =
+        /(?:^|\/)logo_szkola_milanowek\.jpg$/i.test(thumbnailPath) ||
+        /(?:^|\/)wings_mockup\.jpg$/i.test(thumbnailPath);
+
+      if (isCenterCropThumbnail) {
+        item.classList.add('portfolio-3d-item--center-crop');
+      } else {
+        // Pozostałe pionowe miniatury zachowują cały projekt na miękkim tle.
+        const detectThumbnailShape = () => {
+          if (!thumbnail.naturalWidth || !thumbnail.naturalHeight) return;
+          if (thumbnail.naturalHeight > thumbnail.naturalWidth) {
+            item.classList.add('portfolio-3d-item--portrait');
+            const card = item.querySelector('.portfolio-card');
+            if (card) {
+              const imageUrl = thumbnail.currentSrc || thumbnail.src;
+              card.style.setProperty('--portfolio-thumbnail-bg', 'url("' + imageUrl + '")');
+            }
           }
-        }
-      };
-      if (thumbnail.complete) detectThumbnailShape();
-      else thumbnail.addEventListener('load', detectThumbnailShape, { once: true });
+        };
+        if (thumbnail.complete) detectThumbnailShape();
+        else thumbnail.addEventListener('load', detectThumbnailShape, { once: true });
+      }
     }
 
     const button = item.querySelector('.btn-view');
