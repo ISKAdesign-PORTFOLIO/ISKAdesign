@@ -129,6 +129,13 @@
 
   // Otwieranie pełnowymiarowego, ostrego oryginału w oknie podglądu.
   const modal = document.getElementById('portfolioModal');
+
+  // Modal trafia bezpośrednio do body, aby żaden kontener sekcji
+  // nie przycinał podglądu fullscreen.
+  if (modal && modal.parentElement !== document.body) {
+    document.body.appendChild(modal);
+  }
+
   const modalImage = document.getElementById('modalImage');
   const modalVideo = document.getElementById('modalVideo');
   const modalVideoSource = document.getElementById('modalVideoSource');
