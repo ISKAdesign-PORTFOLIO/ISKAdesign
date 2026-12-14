@@ -81,110 +81,74 @@
   }
 
   const modal = document.getElementById('portfolioModal');
+  // Modal jest przeniesiony bezpośrednio do body, aby transformacje karuzeli 3D
+  // nie tworzyły własnego kontekstu nakładania nad podglądem.
   if (modal && modal.parentElement !== document.body) document.body.appendChild(modal);
+
   const modalImage = document.getElementById('modalImage');
   const modalVideo = document.getElementById('modalVideo');
   const modalVideoSource = document.getElementById('modalVideoSource');
 
-  const closeButton = modal ? modal.querySelector('.modal-close') : null;
-
-  function openPreview(button) {
-    if (!modal) return false;
-    const type = button.dataset.type;
-    const source = button.dataset.src;
-    if (!source) {
-      console.error('Portfolio: przycisk ZOBACZ nie ma adresu data-src.');
-      return false;
-    }
-    const card = button.closest('.portfolio-card');
-    const cardImage = card ? card.querySelector('img') : null;
-    if (modalImage) {
-      modalImage.classList.add('d-none');
-      modalImage.removeAttribute('src');
-    }
-    if (modalVideo) {
-      modalVideo.pause();
-      modalVideo.classList.add('d-none');
-    }
-    if (type === 'image' && modalImage) {
-      modalImage.src = source;
-      modalImage.alt = cardImage ? cardImage.alt : 'Podgląd projektu portfolio';
-      modalImage.classList.remove('d-none');
-    } else if (type === 'video' && modalVideo && modalVideoSource) {
-      modalVideoSource.src = source;
-      modalVideo.load();
-      modalVideo.classList.remove('d-none');
-    } else {
-      console.error('Portfolio: nieobsługiwany typ podglądu:', type);
-      return false;
-    }
-    modal.classList.add('show', 'portfolio-preview-open');
-    modal.style.display = 'block';
-    modal.style.opacity = '1';
-    modal.style.visibility = 'visible';
-    modal.style.zIndex = '3000';
-    modal.setAttribute('aria-hidden', 'false');
-    modal.setAttribute('role', 'dialog');
-    modal.setAttribute('aria-modal', 'true');
-    document.body.classList.add('portfolio-modal-open');
-    if (closeButton) closeButton.focus();
-    return true;
-  }
-
-  function closePreview() {
-    if (!modal) return;
-    modal.classList.remove('show', 'portfolio-preview-open');
-    modal.style.display = '';
-    modal.style.opacity = '';
-    modal.style.visibility = '';
-    modal.style.zIndex = '';
-    modal.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('portfolio-modal-open');
-    if (modalVideo) {
-      modalVideo.pause();
-      modalVideo.currentTime = 0;
-      if (modalVideoSource) modalVideoSource.removeAttribute('src');
-      modalVideo.load();
-    }
-    cards.forEach((card) => card.classList.remove('is-touch-active'));
-  }
-
-  // Obsługa w fazie capture: działa również wtedy, gdy inny skrypt
-  // zatrzymuje propagację kliknięcia wewnątrz karuzeli.
-  document.addEventListener('click', (event) => {
-    let target = event.target;
-    if (target && target.nodeType !== 1) target = target.parentElement;
-    const button = target && target.closest ? target.closest('.btn-view') : null;
-    if (!button || !stage.contains(button)) return;
-    try {
-      // Gdy pełnoekranowy podgląd otworzy się poprawnie, zatrzymaj nawigację.
-      // W razie błędu pozostaw natywny link jako działanie awaryjne.
-      if (openPreview(button)) {
-        event.preventDefault();
-        event.stopPropagation();
-      }
-    } catch (error) {
-      console.error('Portfolio: nie udało się otworzyć podglądu; używam linku do pliku.', error);
-    }
-  }, true);
-
-  if (closeButton) {
-    closeButton.addEventListener('click', (event) => {
-      event.preventDefault();
-      event.stopPropagation();
-      closePreview();
-    });
-  }
   if (modal) {
-    modal.addEventListener('click', (event) => {
-      if (event.target === modal) closePreview();
+    // Bootstrap otwiera modal przez data-bs-toggle/data-bs-target na przycisku.
+    // Tutaj tylko podstawiamy właściwy obraz lub film przed pokazaniem modala.
+    modal.addEventListener('show.bs.modal', (event) => {
+      const trigger = event.relatedTarget;
+      if (!trigger || !trigger.classList.contains('btn-view')) return;
+
+      const type = trigger.dataset.type;
+      const source = trigger.dataset.src;
+      if (!source) {
+        event.preventDefault();
+        console.error('Portfolio: przycisk ZOBACZ nie ma adresu data-src.');
+        return;
+      }
+
+      if (modalImage) {
+        modalImage.classList.add('d-none');
+        modalImage.removeAttribute('src');
+      }
+      if (modalVideo) {
+        modalVideo.pause();
+        modalVideo.classList.add('d-none');
+        modalVideo.currentTime = 0;
+      }
+
+      if (type === 'image' && modalImage) {
+        const card = trigger.closest('.portfolio-card');
+        const cardImage = card ? card.querySelector('img') : null;
+        modalImage.src = source;
+        modalImage.alt = cardImage ? cardImage.alt : 'Podgląd projektu portfolio';
+        modalImage.classList.remove('d-none');
+      } else if (type === 'video' && modalVideo && modalVideoSource) {
+        modalVideoSource.src = source;
+        modalVideo.load();
+        modalVideo.classList.remove('d-none');
+      } else {
+        event.preventDefault();
+        console.error('Portfolio: nieobsługiwany typ podglądu:', type);
+      }
+    });
+
+    modal.addEventListener('shown.bs.modal', () => {
+      document.body.classList.add('portfolio-modal-open');
+    });
+
+    modal.addEventListener('hidden.bs.modal', () => {
+      document.body.classList.remove('portfolio-modal-open');
+      if (modalVideo) {
+        modalVideo.pause();
+        modalVideo.currentTime = 0;
+        modalVideo.classList.add('d-none');
+      }
+      if (modalVideoSource) modalVideoSource.removeAttribute('src');
+      if (modalImage) {
+        modalImage.classList.add('d-none');
+        modalImage.removeAttribute('src');
+      }
+      cards.forEach((card) => card.classList.remove('is-touch-active'));
     });
   }
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && modal && modal.classList.contains('portfolio-preview-open')) {
-      closePreview();
-    }
-  });
 
   let touchStartX = null;
   stage.addEventListener('touchstart', (event) => {
