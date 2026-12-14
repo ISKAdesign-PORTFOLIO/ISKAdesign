@@ -99,11 +99,19 @@
   }
 
   // Kliknięcie bocznej karty przenosi ją na środek.
+  // Na ekranach dotykowych pierwsze dotknięcie pokazuje przycisk ZOBACZ.
+  const hasHoverPointer = window.matchMedia &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
   stage.addEventListener('click', (event) => {
     if (event.target.closest('.btn-view')) return;
 
     const item = event.target.closest('.portfolio-3d-item');
     if (!item) return;
+
+    if (!hasHoverPointer) {
+      cards.forEach((card) => card.classList.toggle('is-touch-active', card === item));
+    }
 
     const index = Number(item.dataset.index);
     if (Number.isInteger(index)) goTo(index);
@@ -183,6 +191,9 @@
         modalVideo.pause();
         modalVideo.currentTime = 0;
       }
+
+      // Po zamknięciu podglądu wracamy do tej samej karty karuzeli.
+      cards.forEach((card) => card.classList.remove('is-touch-active'));
     });
   }
 
