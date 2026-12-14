@@ -1645,3 +1645,43 @@ transform:
     margin-top: 10px !important;
   }
 }
+
+
+/* =========================================================
+   OSTROŚĆ MINIATUR 3D – ograniczenie rozmycia warstw GPU
+   ========================================================= */
+
+/* Nie utrzymuj kart jako stale rasteryzowanych warstw o obniżonej jakości. */
+#portfolioCarousel .portfolio-3d-item {
+  will-change: auto !important;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition:
+    transform 780ms cubic-bezier(0.2, 0.78, 0.22, 1),
+    opacity 500ms ease !important;
+}
+
+/* Karta centralna nie potrzebuje dodatniego translateZ – z-index ustawia ją z przodu. */
+#portfolioCarousel .portfolio-3d-item[data-position="center"] {
+  filter: none !important;
+  transform: translate(-50%, -50%) scale(1) !important;
+}
+
+/* Nie nakładaj filtra brightness na całe boczne karty – filtr może je rasteryzować. */
+#portfolioCarousel .portfolio-3d-item[data-position="left"],
+#portfolioCarousel .portfolio-3d-item[data-position="right"] {
+  filter: none !important;
+}
+
+/* Wyłącz zbędne filtrowanie tła na kartach z dużym obrazem. */
+#portfolioCarousel .portfolio-3d-item .portfolio-card {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+#portfolioCarousel .portfolio-3d-item .portfolio-card img,
+#portfolioCarousel .portfolio-3d-item .portfolio-card video {
+  image-rendering: auto;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
