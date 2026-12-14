@@ -1408,3 +1408,78 @@ transform:
     margin-bottom: -8px;
   }
 }
+
+
+/* === FINALNA KOREKTA PORTFOLIO: priwrócenie pełnych, równych zaokrągleń === */
+/* Karty nie skalują się ani nie obracają w oknie karuzeli – to usuwa obcinanie górnych rogów. */
+#portfolioCarousel .carousel-inner {
+  padding-top: 30px;
+  padding-bottom: 34px;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+#portfolioCarousel .carousel-item {
+  overflow: visible;
+}
+
+#portfolioCarousel .portfolio-card,
+#portfolioCarousel .portfolio-card.coverflow-left,
+#portfolioCarousel .portfolio-card.coverflow-center,
+#portfolioCarousel .portfolio-card.coverflow-right,
+#portfolioCarousel .portfolio-card.coverflow-left:hover,
+#portfolioCarousel .portfolio-card.coverflow-center:hover,
+#portfolioCarousel .portfolio-card.coverflow-right:hover {
+  transform: none !important;
+  transform-style: flat !important;
+  backface-visibility: visible !important;
+  border-radius: 20px !important;
+  overflow: hidden !important;
+  clip-path: inset(0 round 20px);
+}
+
+#portfolioCarousel .portfolio-card {
+  transition:
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+#portfolioCarousel .portfolio-card:hover {
+  transform: translateY(-6px) !important;
+  border-color: rgba(215, 198, 255, 0.5);
+  box-shadow:
+    0 22px 50px rgba(0, 0, 0, 0.4),
+    0 0 34px rgba(168, 85, 241, 0.24);
+}
+
+#portfolioCarousel .portfolio-card img,
+#portfolioCarousel .portfolio-card video {
+  transform: none !important;
+  border-radius: inherit;
+  transition: transform 0.45s ease;
+}
+
+#portfolioCarousel .portfolio-card:hover img,
+#portfolioCarousel .portfolio-card:hover video {
+  transform: scale(1.035) !important;
+}
+
+#portfolioCarousel .portfolio-card .portfolio-overlay {
+  transform: none !important;
+}
+
+#portfolioCarousel .portfolio-card::before {
+  border-radius: inherit;
+}
+
+@media (max-width: 768px) {
+  #portfolioCarousel .carousel-inner {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  #portfolioCarousel .portfolio-card,
+  #portfolioCarousel .portfolio-card:hover {
+    transform: none !important;
+  }
+}
