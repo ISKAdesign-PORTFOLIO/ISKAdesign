@@ -216,6 +216,22 @@
     if (lastPreviewTrigger) lastPreviewTrigger.focus({ preventScroll: true });
   };
 
+  // Zdarzenia są przypinane z zewnętrznego pliku JS, a nie przez inline onclick.
+  // Dzięki temu działają także przy polityce CSP blokującej handlery wpisane w HTML.
+  stage.querySelectorAll('.btn-view').forEach((button) => {
+    button.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      window.openPortfolioPreview(button);
+    });
+  });
+
+  if (closeButton) {
+    closeButton.addEventListener('click', (event) => {
+      window.closePortfolioPreview(event);
+    });
+  }
+
   if (modal) {
     modal.addEventListener('click', (event) => {
       if (event.target === modal) window.closePortfolioPreview(event);
