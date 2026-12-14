@@ -1685,3 +1685,21 @@ transform:
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
 }
+
+
+/* Specjalny kadr miniatur: logo szkoły i Wings – centralny fragment na całą ramkę. */
+#portfolioCarousel .portfolio-3d-item--center-crop .portfolio-card img {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+  object-fit: cover !important;
+  object-position: 50% 50% !important;
+  background: transparent !important;
+}
+
+/* Ten wariant kadru nie używa rozmytego tła dla pionowych plansz. */
+#portfolioCarousel .portfolio-3d-item--center-crop .portfolio-card::before {
+  content: none !important;
+}
