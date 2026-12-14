@@ -103,6 +103,31 @@
   const hasHoverPointer = window.matchMedia &&
     window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+  // Steruj widocznością przycisku bezpośrednio zdarzeniami myszy.
+  // Dzięki temu ZOBACZ nie zależy od kapryśnego :hover w transformowanej scenie 3D.
+  if (hasHoverPointer) {
+    cards.forEach((item) => {
+      item.addEventListener('pointerenter', () => {
+        item.classList.add('is-hover-active');
+      });
+      item.addEventListener('pointerleave', () => {
+        item.classList.remove('is-hover-active');
+      });
+      item.addEventListener('focusin', () => {
+        item.classList.add('is-hover-active');
+      });
+      item.addEventListener('focusout', (event) => {
+        if (!item.contains(event.relatedTarget)) {
+          item.classList.remove('is-hover-active');
+        }
+      });
+    });
+
+    stage.addEventListener('pointerleave', () => {
+      cards.forEach((item) => item.classList.remove('is-hover-active'));
+    });
+  }
+
   stage.addEventListener('click', (event) => {
     if (event.target.closest('.btn-view')) return;
 
