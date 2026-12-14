@@ -1172,3 +1172,338 @@ transform:
     will-change: auto;
   }
 }
+
+
+/* =========================================================
+   ISKA DESIGN – 3D COVERFLOW PORTFOLIO
+   Trzy widoczne karty: środkowa na pierwszym planie, boczne cofnięte.
+   ========================================================= */
+#portfolioCarousel {
+  position: relative;
+  z-index: 2;
+  overflow: visible;
+  isolation: isolate;
+}
+
+#portfolioCarousel > .container {
+  position: relative;
+  z-index: 2;
+  max-width: 1440px;
+}
+
+#portfolioCarousel .portfolio-3d-stage {
+  position: relative;
+  width: 100%;
+  height: 570px;
+  margin: 0 auto;
+  perspective: 1800px;
+  perspective-origin: 50% 46%;
+  transform-style: preserve-3d;
+  overflow: visible;
+  touch-action: pan-y;
+  outline: none;
+}
+
+#portfolioCarousel .portfolio-3d-item {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  width: clamp(300px, 36vw, 500px) !important;
+  max-width: 500px !important;
+  height: clamp(370px, 38vw, 500px);
+  margin: 0 !important;
+  padding: 0 !important;
+  flex: 0 0 auto !important;
+  transform-style: preserve-3d;
+  transform-origin: 50% 50%;
+  transition:
+    transform 780ms cubic-bezier(0.2, 0.78, 0.22, 1),
+    opacity 500ms ease,
+    filter 500ms ease;
+  will-change: transform, opacity;
+}
+
+#portfolioCarousel .portfolio-3d-item[data-position="center"] {
+  z-index: 40;
+  opacity: 1;
+  filter: none;
+  transform: translate(-50%, -50%) translateZ(130px) scale(1);
+}
+
+#portfolioCarousel .portfolio-3d-item[data-position="left"] {
+  z-index: 20;
+  opacity: .98;
+  filter: brightness(.88);
+  transform: translate(-50%, -50%) translateX(-70%) translateZ(-155px) rotateY(27deg) scale(.84);
+  cursor: pointer;
+}
+
+#portfolioCarousel .portfolio-3d-item[data-position="right"] {
+  z-index: 20;
+  opacity: .98;
+  filter: brightness(.88);
+  transform: translate(-50%, -50%) translateX(70%) translateZ(-155px) rotateY(-27deg) scale(.84);
+  cursor: pointer;
+}
+
+#portfolioCarousel .portfolio-3d-item[data-position="hidden"] {
+  z-index: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, -50%) translateZ(-500px) scale(.5);
+}
+
+#portfolioCarousel .portfolio-3d-item.is-hover-active,
+#portfolioCarousel .portfolio-3d-item.is-touch-active,
+#portfolioCarousel .portfolio-3d-item:focus-within {
+  z-index: 60 !important;
+}
+
+#portfolioCarousel .portfolio-3d-item .portfolio-card {
+  position: relative;
+  width: 100%;
+  height: 100% !important;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 25px;
+  border: 1px solid rgba(226, 211, 255, .28);
+  background: #100e16;
+  box-shadow:
+    0 24px 58px rgba(0, 0, 0, .48),
+    0 0 35px rgba(168, 85, 241, .14);
+  transform: none !important;
+  filter: none !important;
+  transition: box-shadow .45s ease, border-color .45s ease;
+}
+
+#portfolioCarousel .portfolio-3d-item[data-position="center"] .portfolio-card {
+  border-color: rgba(226, 211, 255, .56);
+  box-shadow:
+    0 32px 76px rgba(0, 0, 0, .54),
+    0 0 48px rgba(168, 85, 241, .24);
+}
+
+#portfolioCarousel .portfolio-3d-item .portfolio-card img,
+#portfolioCarousel .portfolio-3d-item .portfolio-card video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+  object-fit: contain;
+  object-position: center;
+  background: #100e16;
+  border-radius: inherit;
+  filter: none !important;
+  transform: none !important;
+}
+
+#portfolioCarousel .portfolio-3d-item .portfolio-overlay {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.6rem;
+  border-radius: inherit;
+  background: linear-gradient(
+    to top,
+    rgba(5, 4, 10, .94) 0%,
+    rgba(5, 4, 10, .48) 34%,
+    transparent 72%
+  );
+  opacity: 0 !important;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .3s ease, visibility .3s ease;
+}
+
+#portfolioCarousel .portfolio-3d-item[data-position="center"].is-hover-active .portfolio-overlay,
+#portfolioCarousel .portfolio-3d-item[data-position="center"].is-touch-active .portfolio-overlay,
+#portfolioCarousel .portfolio-3d-item[data-position="center"]:focus-within .portfolio-overlay {
+  opacity: 1 !important;
+  visibility: visible;
+}
+
+#portfolioCarousel .portfolio-3d-item .portfolio-overlay h3,
+#portfolioCarousel .portfolio-3d-item .portfolio-overlay p {
+  color: #fff;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .78);
+}
+
+#portfolioCarousel .portfolio-3d-item .btn-view {
+  position: relative;
+  z-index: 5;
+  align-self: flex-start;
+  margin-top: 1rem;
+  opacity: 0 !important;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity .25s ease, transform .25s ease, visibility .25s ease;
+}
+
+#portfolioCarousel .portfolio-3d-item[data-position="center"].is-hover-active .btn-view,
+#portfolioCarousel .portfolio-3d-item[data-position="center"].is-touch-active .btn-view,
+#portfolioCarousel .portfolio-3d-item[data-position="center"]:focus-within .btn-view {
+  opacity: 1 !important;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+#portfolioCarousel .carousel-control-prev,
+#portfolioCarousel .carousel-control-next {
+  z-index: 100;
+  top: 57%;
+}
+
+/* Pełny podgląd projektu. Modal jest przenoszony do body przez portfolio.js. */
+#portfolioModal {
+  z-index: 1060;
+}
+
+#portfolioModal .modal-dialog {
+  width: min(96vw, 1600px);
+  max-width: none;
+  height: calc(100vh - 40px);
+  height: calc(100dvh - 40px);
+  margin: 20px auto;
+}
+
+#portfolioModal .modal-content {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+#portfolioModal .modal-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+}
+
+#portfolioModal #modalImage {
+  display: block;
+  width: auto !important;
+  height: auto !important;
+  max-width: 96vw;
+  max-height: 93vh;
+  max-height: 93dvh;
+  object-fit: contain;
+  margin: auto;
+}
+
+#portfolioModal #modalVideo {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 96vw;
+  max-height: 93vh;
+  max-height: 93dvh;
+  object-fit: contain;
+  background: #050507;
+}
+
+#portfolioModal .modal-close {
+  position: fixed;
+  top: 20px;
+  right: 22px;
+  z-index: 1080;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .45);
+  border-radius: 50%;
+  background: rgba(8, 8, 12, .68);
+  background-image: none;
+  opacity: 1;
+  filter: none;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .4);
+}
+
+#portfolioModal .modal-close::before {
+  content: "×";
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 34px;
+  font-weight: 300;
+  line-height: 1;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+  #portfolioCarousel .portfolio-3d-stage {
+    height: min(112vw, 480px);
+    min-height: 350px;
+    perspective: 1100px;
+  }
+
+  #portfolioCarousel .portfolio-3d-item {
+    width: min(80vw, 420px) !important;
+    height: min(96vw, 440px);
+    max-height: 440px;
+  }
+
+  #portfolioCarousel .portfolio-3d-item[data-position="left"] {
+    transform: translate(-50%, -50%) translateX(-68%) translateZ(-120px) rotateY(22deg) scale(.78);
+  }
+
+  #portfolioCarousel .portfolio-3d-item[data-position="right"] {
+    transform: translate(-50%, -50%) translateX(68%) translateZ(-120px) rotateY(-22deg) scale(.78);
+  }
+
+  #portfolioCarousel .carousel-control-prev,
+  #portfolioCarousel .carousel-control-next {
+    display: block;
+    top: auto;
+    bottom: -2px;
+    width: 44px;
+    height: 44px;
+  }
+
+  #portfolioCarousel .carousel-control-prev { left: 24px; }
+  #portfolioCarousel .carousel-control-next { right: 24px; }
+
+  #portfolioModal .modal-dialog {
+    width: 100vw;
+    height: 100dvh;
+    margin: 0;
+  }
+
+  #portfolioModal #modalImage,
+  #portfolioModal #modalVideo {
+    max-width: 100vw;
+    max-height: 92dvh;
+  }
+
+  #portfolioModal .modal-close {
+    top: 12px;
+    right: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #portfolioCarousel .portfolio-3d-item,
+  #portfolioCarousel .portfolio-3d-item .portfolio-overlay,
+  #portfolioCarousel .portfolio-3d-item .btn-view,
+  #portfolioModal .modal-close {
+    transition: none !important;
+  }
+}
