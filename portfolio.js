@@ -81,74 +81,151 @@
   }
 
   const modal = document.getElementById('portfolioModal');
-  // Modal jest przeniesiony bezpośrednio do body, aby transformacje karuzeli 3D
-  // nie tworzyły własnego kontekstu nakładania nad podglądem.
   if (modal && modal.parentElement !== document.body) document.body.appendChild(modal);
 
   const modalImage = document.getElementById('modalImage');
   const modalVideo = document.getElementById('modalVideo');
   const modalVideoSource = document.getElementById('modalVideoSource');
+  const closeButton = modal ? modal.querySelector('.modal-close') : null;
+  let lastPreviewTrigger = null;
+
+  function hidePreviewMedia() {
+    if (modalImage) {
+      modalImage.removeAttribute('src');
+      modalImage.style.setProperty('display', 'none', 'important');
+    }
+    if (modalVideo) {
+      modalVideo.pause();
+      modalVideo.currentTime = 0;
+      modalVideo.style.setProperty('display', 'none', 'important');
+    }
+    if (modalVideoSource) modalVideoSource.removeAttribute('src');
+  }
+
+  window.openPortfolioPreview = function (button) {
+    if (!modal || !button) return false;
+    const source = button.dataset.src;
+    const type = button.dataset.type;
+    if (!source || (type !== 'image' && type !== 'video')) return false;
+
+    lastPreviewTrigger = button;
+    hidePreviewMedia();
+
+    if (type === 'image' && modalImage) {
+      const card = button.closest('.portfolio-card');
+      const thumbnail = card ? card.querySelector('img') : null;
+      modalImage.src = source;
+      modalImage.alt = thumbnail ? thumbnail.alt : 'Podgląd projektu portfolio';
+      modalImage.classList.remove('d-none');
+      modalImage.style.setProperty('display', 'block', 'important');
+    } else if (type === 'video' && modalVideo && modalVideoSource) {
+      modalVideoSource.src = source;
+      modalVideo.load();
+      modalVideo.classList.remove('d-none');
+      modalVideo.style.setProperty('display', 'block', 'important');
+    } else {
+      return false;
+    }
+
+    modal.classList.add('show', 'portfolio-preview-open');
+    modal.setAttribute('aria-hidden', 'false');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.style.setProperty('display', 'block', 'important');
+    modal.style.setProperty('position', 'fixed', 'important');
+    modal.style.setProperty('inset', '0', 'important');
+    modal.style.setProperty('width', '100vw', 'important');
+    modal.style.setProperty('height', '100vh', 'important');
+    modal.style.setProperty('height', '100dvh', 'important');
+    modal.style.setProperty('z-index', '99999', 'important');
+    modal.style.setProperty('opacity', '1', 'important');
+    modal.style.setProperty('visibility', 'visible', 'important');
+    modal.style.setProperty('background', '#050407', 'important');
+    modal.style.setProperty('overflow', 'hidden', 'important');
+
+    const dialog = modal.querySelector('.modal-dialog');
+    if (dialog) {
+      dialog.style.setProperty('display', 'flex', 'important');
+      dialog.style.setProperty('align-items', 'center', 'important');
+      dialog.style.setProperty('justify-content', 'center', 'important');
+      dialog.style.setProperty('width', '100vw', 'important');
+      dialog.style.setProperty('max-width', 'none', 'important');
+      dialog.style.setProperty('height', '100%', 'important');
+      dialog.style.setProperty('margin', '0', 'important');
+      dialog.style.setProperty('transform', 'none', 'important');
+    }
+
+    const content = modal.querySelector('.modal-content');
+    if (content) {
+      content.style.setProperty('display', 'flex', 'important');
+      content.style.setProperty('align-items', 'center', 'important');
+      content.style.setProperty('justify-content', 'center', 'important');
+      content.style.setProperty('width', '100%', 'important');
+      content.style.setProperty('height', '100%', 'important');
+      content.style.setProperty('background', '#050407', 'important');
+      content.style.setProperty('border', '0', 'important');
+      content.style.setProperty('border-radius', '0', 'important');
+    }
+
+    const body = modal.querySelector('.modal-body');
+    if (body) {
+      body.style.setProperty('display', 'flex', 'important');
+      body.style.setProperty('align-items', 'center', 'important');
+      body.style.setProperty('justify-content', 'center', 'important');
+      body.style.setProperty('width', '100%', 'important');
+      body.style.setProperty('height', '100%', 'important');
+      body.style.setProperty('padding', '0', 'important');
+    }
+
+    document.body.classList.add('portfolio-modal-open');
+    document.body.style.overflow = 'hidden';
+    if (closeButton) closeButton.focus();
+    return false;
+  };
+
+  window.closePortfolioPreview = function (event) {
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    if (!modal) return;
+    modal.classList.remove('show', 'portfolio-preview-open');
+    modal.setAttribute('aria-hidden', 'true');
+    modal.style.removeProperty('display');
+    modal.style.removeProperty('position');
+    modal.style.removeProperty('inset');
+    modal.style.removeProperty('width');
+    modal.style.removeProperty('height');
+    modal.style.removeProperty('z-index');
+    modal.style.removeProperty('opacity');
+    modal.style.removeProperty('visibility');
+    modal.style.removeProperty('background');
+    modal.style.removeProperty('overflow');
+
+    const dialog = modal.querySelector('.modal-dialog');
+    if (dialog) dialog.removeAttribute('style');
+    const content = modal.querySelector('.modal-content');
+    if (content) content.removeAttribute('style');
+    const body = modal.querySelector('.modal-body');
+    if (body) body.removeAttribute('style');
+
+    hidePreviewMedia();
+    document.body.classList.remove('portfolio-modal-open');
+    document.body.style.removeProperty('overflow');
+    cards.forEach((card) => card.classList.remove('is-touch-active'));
+    if (lastPreviewTrigger) lastPreviewTrigger.focus({ preventScroll: true });
+  };
 
   if (modal) {
-    // Bootstrap otwiera modal przez data-bs-toggle/data-bs-target na przycisku.
-    // Tutaj tylko podstawiamy właściwy obraz lub film przed pokazaniem modala.
-    modal.addEventListener('show.bs.modal', (event) => {
-      const trigger = event.relatedTarget;
-      if (!trigger || !trigger.classList.contains('btn-view')) return;
-
-      const type = trigger.dataset.type;
-      const source = trigger.dataset.src;
-      if (!source) {
-        event.preventDefault();
-        console.error('Portfolio: przycisk ZOBACZ nie ma adresu data-src.');
-        return;
-      }
-
-      if (modalImage) {
-        modalImage.classList.add('d-none');
-        modalImage.removeAttribute('src');
-      }
-      if (modalVideo) {
-        modalVideo.pause();
-        modalVideo.classList.add('d-none');
-        modalVideo.currentTime = 0;
-      }
-
-      if (type === 'image' && modalImage) {
-        const card = trigger.closest('.portfolio-card');
-        const cardImage = card ? card.querySelector('img') : null;
-        modalImage.src = source;
-        modalImage.alt = cardImage ? cardImage.alt : 'Podgląd projektu portfolio';
-        modalImage.classList.remove('d-none');
-      } else if (type === 'video' && modalVideo && modalVideoSource) {
-        modalVideoSource.src = source;
-        modalVideo.load();
-        modalVideo.classList.remove('d-none');
-      } else {
-        event.preventDefault();
-        console.error('Portfolio: nieobsługiwany typ podglądu:', type);
-      }
-    });
-
-    modal.addEventListener('shown.bs.modal', () => {
-      document.body.classList.add('portfolio-modal-open');
-    });
-
-    modal.addEventListener('hidden.bs.modal', () => {
-      document.body.classList.remove('portfolio-modal-open');
-      if (modalVideo) {
-        modalVideo.pause();
-        modalVideo.currentTime = 0;
-        modalVideo.classList.add('d-none');
-      }
-      if (modalVideoSource) modalVideoSource.removeAttribute('src');
-      if (modalImage) {
-        modalImage.classList.add('d-none');
-        modalImage.removeAttribute('src');
-      }
-      cards.forEach((card) => card.classList.remove('is-touch-active'));
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) window.closePortfolioPreview(event);
     });
   }
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && modal && modal.classList.contains('portfolio-preview-open')) {
+      window.closePortfolioPreview(event);
+    }
+  });
 
   let touchStartX = null;
   stage.addEventListener('touchstart', (event) => {
