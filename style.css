@@ -1507,3 +1507,95 @@ transform:
     transition: none !important;
   }
 }
+
+
+/* =========================================================
+   KOREKTA MINIATUR 3D – pełne wypełnienie karty i CTA na środku
+   ========================================================= */
+
+/* Proporcje ramki dopasowane do poziomych miniatur portfolio (ok. 3:2). */
+#portfolioCarousel .portfolio-3d-item {
+  height: auto !important;
+  aspect-ratio: 1.42 / 1;
+}
+
+#portfolioCarousel .portfolio-3d-item .portfolio-card img,
+#portfolioCarousel .portfolio-3d-item .portfolio-card video {
+  padding: 0 !important;
+  object-fit: cover !important;
+  object-position: center;
+  background: transparent !important;
+}
+
+/* Pionowe projekty nie są przycinane: pełna grafika zostaje ostra na wierzchu,
+   a rozmyta kopia tej samej miniatury wypełnia wolne miejsce w ramce. */
+#portfolioCarousel .portfolio-3d-item--portrait .portfolio-card::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: -14px;
+  background-image: var(--portfolio-thumbnail-bg);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  filter: blur(16px) brightness(.58);
+  transform: scale(1.06);
+  pointer-events: none;
+}
+
+#portfolioCarousel .portfolio-3d-item--portrait .portfolio-card img {
+  z-index: 1;
+  padding: 8px !important;
+  object-fit: contain !important;
+  background: transparent !important;
+}
+
+/* Przycisk leży na środku grafiki i ma większą szerokość. */
+#portfolioCarousel .portfolio-3d-item .portfolio-overlay {
+  align-items: center;
+  text-align: center;
+}
+
+#portfolioCarousel .portfolio-3d-item .portfolio-overlay h3,
+#portfolioCarousel .portfolio-3d-item .portfolio-overlay p {
+  align-self: center;
+  width: 100%;
+  text-align: center;
+}
+
+#portfolioCarousel .portfolio-3d-item .btn-view {
+  position: absolute !important;
+  top: 50%;
+  left: 50%;
+  width: min(240px, 72%);
+  min-height: 56px;
+  margin: 0 !important;
+  padding: 14px 28px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  border-radius: 9px;
+  transform: translate(-50%, calc(-50% + 12px)) !important;
+}
+
+#portfolioCarousel .portfolio-3d-item[data-position="center"].is-hover-active .btn-view,
+#portfolioCarousel .portfolio-3d-item[data-position="center"].is-touch-active .btn-view,
+#portfolioCarousel .portfolio-3d-item[data-position="center"]:focus-within .btn-view {
+  transform: translate(-50%, -50%) !important;
+}
+
+@media (max-width: 768px) {
+  #portfolioCarousel .portfolio-3d-item {
+    height: auto !important;
+    aspect-ratio: 1.18 / 1;
+  }
+
+  #portfolioCarousel .portfolio-3d-item .btn-view {
+    width: min(220px, 76%);
+    min-height: 52px;
+  }
+}
