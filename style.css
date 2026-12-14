@@ -1826,3 +1826,26 @@ body.portfolio-modal-open {
   pointer-events: auto !important;
   cursor: pointer !important;
 }
+
+
+/* === ZOBACZ CLICK FIX: real hit area in 3D carousel === */
+/* Overlay nie przechwytuje kliknięć – tylko widoczny przycisk jest interaktywny. */
+#portfolioCarousel .portfolio-overlay {
+  pointer-events: none !important;
+}
+
+#portfolioCarousel .portfolio-3d-item.is-hover-active .portfolio-overlay .btn-view,
+#portfolioCarousel .portfolio-3d-item.is-touch-active .portfolio-overlay .btn-view,
+#portfolioCarousel .portfolio-3d-item:focus-within .portfolio-overlay .btn-view {
+  pointer-events: auto !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  z-index: 20 !important;
+  cursor: pointer !important;
+}
+
+#portfolioCarousel .portfolio-3d-item.is-hover-active,
+#portfolioCarousel .portfolio-3d-item.is-touch-active,
+#portfolioCarousel .portfolio-3d-item:focus-within {
+  z-index: 80 !important;
+}
