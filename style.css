@@ -1124,3 +1124,51 @@ transform:
     padding: 0.65rem;
   }
 }
+
+
+/* === SCROLL REVEAL – wejście elementów podczas przewijania === */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translate3d(0, 30px, 0) scale(0.985);
+  filter: blur(3px);
+  transition:
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform, filter;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+}
+
+/* Zachowanie dotychczasowego unoszenia kart po najechaniu. */
+.service-card.reveal-on-scroll.is-visible:hover {
+  transform: translateY(-10px);
+}
+
+.portfolio-card.reveal-on-scroll.is-visible:hover {
+  transform: translateY(-6px);
+}
+
+@media (max-width: 768px) {
+  .reveal-on-scroll {
+    transform: translate3d(0, 22px, 0) scale(0.99);
+    filter: blur(2px);
+    transition-duration: 0.58s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll,
+  .reveal-on-scroll.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+    will-change: auto;
+  }
+}
