@@ -118,17 +118,25 @@
       console.error('Portfolio: nieobsługiwany typ podglądu:', type);
       return;
     }
-    modal.classList.add('portfolio-preview-open');
+    modal.classList.add('show', 'portfolio-preview-open');
+    modal.style.display = 'block';
+    modal.style.opacity = '1';
+    modal.style.visibility = 'visible';
+    modal.style.zIndex = '3000';
     modal.setAttribute('aria-hidden', 'false');
     modal.setAttribute('role', 'dialog');
     modal.setAttribute('aria-modal', 'true');
     document.body.classList.add('portfolio-modal-open');
-    if (closeButton) closeButton.focus({ preventScroll: true });
+    if (closeButton) closeButton.focus();
   }
 
   function closePreview() {
     if (!modal) return;
-    modal.classList.remove('portfolio-preview-open');
+    modal.classList.remove('show', 'portfolio-preview-open');
+    modal.style.display = '';
+    modal.style.opacity = '';
+    modal.style.visibility = '';
+    modal.style.zIndex = '';
     modal.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('portfolio-modal-open');
     if (modalVideo) {
@@ -140,13 +148,17 @@
     cards.forEach((card) => card.classList.remove('is-touch-active'));
   }
 
-  stage.querySelectorAll('.btn-view').forEach((button) => {
-    button.addEventListener('click', (event) => {
-      event.preventDefault();
-      event.stopPropagation();
-      openPreview(button);
-    });
-  });
+  // Obsługa w fazie capture: działa również wtedy, gdy inny skrypt
+  // zatrzymuje propagację kliknięcia wewnątrz karuzeli.
+  document.addEventListener('click', (event) => {
+    let target = event.target;
+    if (target && target.nodeType !== 1) target = target.parentElement;
+    const button = target && target.closest ? target.closest('.btn-view') : null;
+    if (!button || !stage.contains(button)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    openPreview(button);
+  }, true);
 
   if (closeButton) {
     closeButton.addEventListener('click', (event) => {
