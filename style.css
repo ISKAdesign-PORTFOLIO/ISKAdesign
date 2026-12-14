@@ -1173,132 +1173,258 @@ transform:
   }
 }
 
+/* =========================================================
+   ISKA DESIGN – PORTFOLIO COVERFLOW 3D
+   Jedna scena z trzema kartami; pełne rogi, obrazy bez cropowania.
+   ========================================================= */
 
-/* === PORTFOLIO 3D – delikatny efekt coverflow === */
-#portfolioCarousel .portfolio-card {
+#portfolioCarousel {
+  position: relative;
+  overflow: visible;
+  isolation: isolate;
+  z-index: 2;
+}
+
+#portfolioCarousel .carousel-inner {
+  position: relative;
+  overflow: visible !important;
+  padding: 34px 0 44px;
+  margin: 0;
+  perspective: 1500px;
+  perspective-origin: 50% 45%;
   transform-style: preserve-3d;
-  backface-visibility: hidden;
-  border-color: rgba(215, 198, 255, 0.18);
+}
+
+#portfolioCarousel .carousel-item {
+  overflow: visible !important;
+  backface-visibility: visible !important;
+  transform-style: preserve-3d;
+}
+
+#portfolioCarousel .carousel-item > .row {
+  align-items: center;
+  perspective: 1500px;
+  transform-style: preserve-3d;
+}
+
+#portfolioCarousel .carousel-item .col-md-4 {
+  position: relative;
+  z-index: 1;
+  transform-style: preserve-3d;
+}
+
+#portfolioCarousel .portfolio-card {
+  position: relative;
+  isolation: isolate;
+  height: clamp(270px, 23vw, 320px);
+  width: 100%;
+  border: 1px solid rgba(226, 211, 255, 0.28);
+  border-radius: 24px;
+  overflow: hidden;
+  background: #15111d;
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.34),
+    0 0 24px rgba(168, 85, 241, 0.10);
+  transform-style: preserve-3d;
+  backface-visibility: visible;
   transition:
-    transform 0.58s cubic-bezier(0.2, 0.75, 0.25, 1),
-    box-shadow 0.45s ease,
-    border-color 0.45s ease;
+    transform 0.7s cubic-bezier(0.2, 0.78, 0.22, 1),
+    box-shadow 0.5s ease,
+    border-color 0.5s ease,
+    opacity 0.5s ease;
 }
 
-#portfolioCarousel .portfolio-card.coverflow-left {
-  transform: perspective(1200px) rotateY(8deg) translateZ(-14px) scale(0.96);
-}
-
-#portfolioCarousel .portfolio-card.coverflow-center {
-  z-index: 3;
-  transform: perspective(1200px) rotateX(1deg) translateZ(26px) scale(1.035);
-  border-color: rgba(215, 198, 255, 0.34);
-  box-shadow:
-    0 24px 55px rgba(0, 0, 0, 0.38),
-    0 0 38px rgba(168, 85, 241, 0.20);
-}
-
-#portfolioCarousel .portfolio-card.coverflow-right {
-  transform: perspective(1200px) rotateY(-8deg) translateZ(-14px) scale(0.96);
-}
-
-#portfolioCarousel .portfolio-card.coverflow-left:hover,
-#portfolioCarousel .portfolio-card.coverflow-right:hover {
-  transform:
-    perspective(1100px)
-    rotateX(var(--tilt-x, 0deg))
-    rotateY(calc(var(--tilt-y, 0deg) + var(--coverflow-y, 0deg)))
-    translateY(-8px)
-    scale(1.015);
-  border-color: rgba(215, 198, 255, 0.55);
-  box-shadow:
-    0 26px 58px rgba(0, 0, 0, 0.45),
-    0 0 42px rgba(168, 85, 241, 0.30);
-}
-
-#portfolioCarousel .portfolio-card.coverflow-left {
-  --coverflow-y: 8deg;
-}
-
-#portfolioCarousel .portfolio-card.coverflow-right {
-  --coverflow-y: -8deg;
-}
-
-#portfolioCarousel .portfolio-card.coverflow-center:hover {
-  transform:
-    perspective(1100px)
-    rotateX(var(--tilt-x, 0deg))
-    rotateY(var(--tilt-y, 0deg))
-    translateY(-9px)
-    translateZ(32px)
-    scale(1.045);
-  border-color: rgba(215, 198, 255, 0.62);
-  box-shadow:
-    0 30px 65px rgba(0, 0, 0, 0.48),
-    0 0 48px rgba(168, 85, 241, 0.34);
-}
-
-#portfolioCarousel .portfolio-card img,
-#portfolioCarousel .portfolio-card video {
-  transform: translateZ(8px) scale(1.015);
-  transition: transform 0.6s cubic-bezier(0.2, 0.75, 0.25, 1);
-}
-
-#portfolioCarousel .portfolio-card:hover img,
-#portfolioCarousel .portfolio-card:hover video {
-  transform: translateZ(15px) scale(1.04);
-}
-
-#portfolioCarousel .portfolio-card .portfolio-overlay {
-  transform: translateZ(18px);
-}
-
-#portfolioCarousel .portfolio-card::before {
+/* Rozmyte tło z tej samej pracy wypełnia ramkę,
+   a właściwa grafika pozostaje w całości widoczna. */
+#portfolioCarousel .portfolio-card--image::before {
   content: "";
   position: absolute;
-  z-index: 4;
-  inset: 0;
+  z-index: 0;
+  inset: -18px;
+  background-image: var(--portfolio-card-bg);
+  background-size: cover;
+  background-position: center;
+  filter: blur(19px) brightness(0.58) saturate(1.2);
+  opacity: 0.9;
+  transform: scale(1.08);
   pointer-events: none;
+}
+
+#portfolioCarousel .portfolio-card img {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 7px;
+  box-sizing: border-box;
+  object-fit: contain;
+  object-position: center;
+  border-radius: inherit;
+  background: transparent;
+}
+
+/* Wideo zachowuje dynamiczny, pełnokadrowy podgląd. */
+#portfolioCarousel .portfolio-card video {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: inherit;
+}
+
+#portfolioCarousel .portfolio-overlay {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: #fff;
   background: linear-gradient(
-    115deg,
-    transparent 24%,
-    rgba(255, 255, 255, 0.13) 48%,
-    transparent 72%
+    to top,
+    rgba(5, 4, 10, 0.92) 0%,
+    rgba(5, 4, 10, 0.24) 58%,
+    rgba(5, 4, 10, 0.02) 100%
   );
-  transform: translateX(-130%);
-  transition: transform 0.85s ease;
+  opacity: 0;
+  transition: opacity 0.35s ease;
 }
 
-#portfolioCarousel .portfolio-card:hover::before {
-  transform: translateX(130%);
-}
-
+#portfolioCarousel .portfolio-card:hover .portfolio-overlay,
 #portfolioCarousel .portfolio-card:focus-within .portfolio-overlay {
   opacity: 1;
 }
 
+#portfolioCarousel .portfolio-overlay h3,
+#portfolioCarousel .portfolio-overlay p {
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+}
+
+#portfolioCarousel .portfolio-card .btn-portfolio {
+  position: relative;
+  z-index: 4;
+  align-self: flex-start;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+#portfolioCarousel .portfolio-card:hover .btn-portfolio,
 #portfolioCarousel .portfolio-card:focus-within .btn-portfolio {
   opacity: 1;
   transform: translateY(0);
 }
 
+/* Prawdziwa perspektywa: środkowa karta bliżej, boczne odchylone do środka. */
+#portfolioCarousel .portfolio-card.coverflow-left {
+  z-index: 2;
+  opacity: 0.91;
+  transform: rotateY(-10deg) translateZ(-48px);
+  transform-origin: 100% 50%;
+}
+
+#portfolioCarousel .portfolio-card.coverflow-center {
+  z-index: 5;
+  opacity: 1;
+  transform: translateZ(54px);
+  border-color: rgba(226, 211, 255, 0.58);
+  box-shadow:
+    0 30px 65px rgba(0, 0, 0, 0.48),
+    0 0 48px rgba(168, 85, 241, 0.26),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+#portfolioCarousel .portfolio-card.coverflow-right {
+  z-index: 2;
+  opacity: 0.91;
+  transform: rotateY(10deg) translateZ(-48px);
+  transform-origin: 0% 50%;
+}
+
+/* Delikatna reakcja na mysz – bez agresywnego przekręcania całej ramki. */
+#portfolioCarousel .portfolio-card.coverflow-left:hover {
+  transform: rotateY(-8deg) translateZ(-38px) translateY(-5px);
+  border-color: rgba(226, 211, 255, 0.55);
+}
+
+#portfolioCarousel .portfolio-card.coverflow-center:hover {
+  transform: translateZ(64px) translateY(-6px);
+  border-color: rgba(226, 211, 255, 0.72);
+  box-shadow:
+    0 34px 72px rgba(0, 0, 0, 0.52),
+    0 0 54px rgba(168, 85, 241, 0.34);
+}
+
+#portfolioCarousel .portfolio-card.coverflow-right:hover {
+  transform: rotateY(8deg) translateZ(-38px) translateY(-5px);
+  border-color: rgba(226, 211, 255, 0.55);
+}
+
+/* Delikatny refleks światła, przycięty do zaokrąglonej karty. */
+#portfolioCarousel .portfolio-card::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.12) 48%,
+    transparent 70%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.85s ease;
+}
+
+#portfolioCarousel .portfolio-card:hover::after {
+  transform: translateX(130%);
+}
+
+#portfolioCarousel .carousel-control-prev,
+#portfolioCarousel .carousel-control-next {
+  z-index: 10;
+}
+
+/* Telefony: prosta galeria bez perspektywy, wszystkie prace czytelne. */
 @media (max-width: 768px) {
+  #portfolioCarousel .carousel-inner {
+    perspective: none;
+    padding: 12px 0 18px;
+  }
+
+  #portfolioCarousel .carousel-item,
+  #portfolioCarousel .carousel-item > .row,
+  #portfolioCarousel .carousel-item .col-md-4 {
+    transform: none !important;
+    perspective: none;
+  }
+
   #portfolioCarousel .portfolio-card,
   #portfolioCarousel .portfolio-card.coverflow-left,
   #portfolioCarousel .portfolio-card.coverflow-center,
-  #portfolioCarousel .portfolio-card.coverflow-right {
+  #portfolioCarousel .portfolio-card.coverflow-right,
+  #portfolioCarousel .portfolio-card:hover {
+    height: 270px;
+    opacity: 1;
     transform: none !important;
-    transition: box-shadow 0.35s ease, border-color 0.35s ease;
+    transform-style: flat;
+    border-radius: 22px;
   }
 
   #portfolioCarousel .portfolio-card .portfolio-overlay {
     opacity: 1;
-    background: linear-gradient(
-      to top,
-      rgba(0, 0, 0, 0.86) 0%,
-      rgba(0, 0, 0, 0.28) 72%,
-      transparent 100%
-    );
   }
 
   #portfolioCarousel .portfolio-card .btn-portfolio {
@@ -1306,180 +1432,23 @@ transform:
     transform: none;
   }
 
-  #portfolioCarousel .portfolio-card::before {
+  #portfolioCarousel .portfolio-card::after {
     display: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   #portfolioCarousel .portfolio-card,
-  #portfolioCarousel .portfolio-card img,
-  #portfolioCarousel .portfolio-card video {
-    transform: none !important;
+  #portfolioCarousel .portfolio-card::after,
+  #portfolioCarousel .portfolio-card .portfolio-overlay,
+  #portfolioCarousel .portfolio-card .btn-portfolio {
     transition: none !important;
   }
 
-  #portfolioCarousel .portfolio-card::before {
-    display: none;
-  }
-}
-
-
-/* Priorytet hover nad animacją reveal: zachowaj tilt 3D po wejściu karty. */
-#portfolioCarousel .portfolio-card.reveal-on-scroll.is-visible.coverflow-left:hover {
-  transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(calc(var(--tilt-y, 0deg) + 8deg)) translateY(-8px) scale(1.015);
-}
-
-#portfolioCarousel .portfolio-card.reveal-on-scroll.is-visible.coverflow-center:hover {
-  transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-9px) translateZ(32px) scale(1.045);
-}
-
-#portfolioCarousel .portfolio-card.reveal-on-scroll.is-visible.coverflow-right:hover {
-  transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(calc(var(--tilt-y, 0deg) - 8deg)) translateY(-8px) scale(1.015);
-}
-
-
-/* === KOREKTA PORTFOLIO 3D – bez przycinania zaokrąglonych rogów === */
-/* Dodatkowy zapas wewnątrz okna Bootstrapa dla kart powiększonych perspektywą. */
-#portfolioCarousel .carousel-inner {
-  padding-top: 30px;
-  padding-bottom: 34px;
-  margin-top: -30px;
-  margin-bottom: -34px;
-}
-
-/* Karta przycina wyłącznie obraz do własnego zaokrąglenia; bez 3D na dzieciach. */
-#portfolioCarousel .portfolio-card {
-  overflow: hidden;
-  border-radius: 20px;
-  transform-style: flat;
-  backface-visibility: visible;
-}
-
-#portfolioCarousel .portfolio-card.coverflow-left {
-  transform: perspective(1400px) rotateY(4deg) scale(0.985);
-}
-
-#portfolioCarousel .portfolio-card.coverflow-center {
-  transform: perspective(1400px) translateZ(8px) scale(1.015);
-}
-
-#portfolioCarousel .portfolio-card.coverflow-right {
-  transform: perspective(1400px) rotateY(-4deg) scale(0.985);
-}
-
-#portfolioCarousel .portfolio-card img,
-#portfolioCarousel .portfolio-card video {
-  transform: scale(1);
-  transition: transform 0.55s cubic-bezier(0.2, 0.75, 0.25, 1);
-}
-
-#portfolioCarousel .portfolio-card:hover img,
-#portfolioCarousel .portfolio-card:hover video {
-  transform: scale(1.035);
-}
-
-#portfolioCarousel .portfolio-card .portfolio-overlay {
-  transform: none;
-}
-
-#portfolioCarousel .portfolio-card::before {
-  border-radius: inherit;
-}
-
-/* Lżejszy tilt na komputerze – zaokrąglenia pozostają czytelne. */
-#portfolioCarousel .portfolio-card.reveal-on-scroll.is-visible.coverflow-left:hover {
-  transform: perspective(1400px) rotateX(var(--tilt-x, 0deg)) rotateY(calc(var(--tilt-y, 0deg) + 4deg)) translateY(-5px) scale(1.005);
-}
-
-#portfolioCarousel .portfolio-card.reveal-on-scroll.is-visible.coverflow-center:hover {
-  transform: perspective(1400px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-6px) translateZ(10px) scale(1.02);
-}
-
-#portfolioCarousel .portfolio-card.reveal-on-scroll.is-visible.coverflow-right:hover {
-  transform: perspective(1400px) rotateX(var(--tilt-x, 0deg)) rotateY(calc(var(--tilt-y, 0deg) - 4deg)) translateY(-5px) scale(1.005);
-}
-
-@media (max-width: 768px) {
-  #portfolioCarousel .carousel-inner {
-    padding-top: 8px;
-    padding-bottom: 8px;
-    margin-top: -8px;
-    margin-bottom: -8px;
-  }
-}
-
-
-/* === FINALNA KOREKTA PORTFOLIO: priwrócenie pełnych, równych zaokrągleń === */
-/* Karty nie skalują się ani nie obracają w oknie karuzeli – to usuwa obcinanie górnych rogów. */
-#portfolioCarousel .carousel-inner {
-  padding-top: 30px;
-  padding-bottom: 34px;
-  margin-top: 0;
-  margin-bottom: 0;
-}
-
-#portfolioCarousel .carousel-item {
-  overflow: visible;
-}
-
-#portfolioCarousel .portfolio-card,
-#portfolioCarousel .portfolio-card.coverflow-left,
-#portfolioCarousel .portfolio-card.coverflow-center,
-#portfolioCarousel .portfolio-card.coverflow-right,
-#portfolioCarousel .portfolio-card.coverflow-left:hover,
-#portfolioCarousel .portfolio-card.coverflow-center:hover,
-#portfolioCarousel .portfolio-card.coverflow-right:hover {
-  transform: none !important;
-  transform-style: flat !important;
-  backface-visibility: visible !important;
-  border-radius: 20px !important;
-  overflow: hidden !important;
-  clip-path: inset(0 round 20px);
-}
-
-#portfolioCarousel .portfolio-card {
-  transition:
-    box-shadow 0.35s ease,
-    border-color 0.35s ease;
-}
-
-#portfolioCarousel .portfolio-card:hover {
-  transform: translateY(-6px) !important;
-  border-color: rgba(215, 198, 255, 0.5);
-  box-shadow:
-    0 22px 50px rgba(0, 0, 0, 0.4),
-    0 0 34px rgba(168, 85, 241, 0.24);
-}
-
-#portfolioCarousel .portfolio-card img,
-#portfolioCarousel .portfolio-card video {
-  transform: none !important;
-  border-radius: inherit;
-  transition: transform 0.45s ease;
-}
-
-#portfolioCarousel .portfolio-card:hover img,
-#portfolioCarousel .portfolio-card:hover video {
-  transform: scale(1.035) !important;
-}
-
-#portfolioCarousel .portfolio-card .portfolio-overlay {
-  transform: none !important;
-}
-
-#portfolioCarousel .portfolio-card::before {
-  border-radius: inherit;
-}
-
-@media (max-width: 768px) {
-  #portfolioCarousel .carousel-inner {
-    padding-top: 12px;
-    padding-bottom: 12px;
-  }
-
   #portfolioCarousel .portfolio-card,
-  #portfolioCarousel .portfolio-card:hover {
+  #portfolioCarousel .portfolio-card.coverflow-left,
+  #portfolioCarousel .portfolio-card.coverflow-center,
+  #portfolioCarousel .portfolio-card.coverflow-right {
     transform: none !important;
   }
 }
