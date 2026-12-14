@@ -1331,20 +1331,13 @@ transform:
   transform: translate(-50%, -50%) translateX(72%) translateZ(-135px) rotateY(-27deg) scale(0.82);
 }
 
-#portfolioCarousel .portfolio-3d-item[data-position="far-left"] {
-  z-index: 2;
-  opacity: 0.48;
-  filter: brightness(0.68);
-  transform: translate(-50%, -50%) translateX(-142%) translateZ(-300px) rotateY(37deg) scale(0.66);
-  pointer-events: none;
-}
-
+#portfolioCarousel .portfolio-3d-item[data-position="far-left"],
 #portfolioCarousel .portfolio-3d-item[data-position="far-right"] {
-  z-index: 2;
-  opacity: 0.48;
-  filter: brightness(0.68);
-  transform: translate(-50%, -50%) translateX(142%) translateZ(-300px) rotateY(-37deg) scale(0.66);
+  z-index: 0;
+  opacity: 0;
+  visibility: hidden;
   pointer-events: none;
+  transform: translate(-50%, -50%) translateZ(-500px) scale(0.5);
 }
 
 #portfolioCarousel .portfolio-3d-item[data-position="hidden"] {
