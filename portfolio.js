@@ -89,12 +89,12 @@
   const closeButton = modal ? modal.querySelector('.modal-close') : null;
 
   function openPreview(button) {
-    if (!modal) return;
+    if (!modal) return false;
     const type = button.dataset.type;
     const source = button.dataset.src;
     if (!source) {
       console.error('Portfolio: przycisk ZOBACZ nie ma adresu data-src.');
-      return;
+      return false;
     }
     const card = button.closest('.portfolio-card');
     const cardImage = card ? card.querySelector('img') : null;
@@ -116,7 +116,7 @@
       modalVideo.classList.remove('d-none');
     } else {
       console.error('Portfolio: nieobsługiwany typ podglądu:', type);
-      return;
+      return false;
     }
     modal.classList.add('show', 'portfolio-preview-open');
     modal.style.display = 'block';
@@ -128,6 +128,7 @@
     modal.setAttribute('aria-modal', 'true');
     document.body.classList.add('portfolio-modal-open');
     if (closeButton) closeButton.focus();
+    return true;
   }
 
   function closePreview() {
@@ -155,9 +156,16 @@
     if (target && target.nodeType !== 1) target = target.parentElement;
     const button = target && target.closest ? target.closest('.btn-view') : null;
     if (!button || !stage.contains(button)) return;
-    event.preventDefault();
-    event.stopPropagation();
-    openPreview(button);
+    try {
+      // Gdy pełnoekranowy podgląd otworzy się poprawnie, zatrzymaj nawigację.
+      // W razie błędu pozostaw natywny link jako działanie awaryjne.
+      if (openPreview(button)) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    } catch (error) {
+      console.error('Portfolio: nie udało się otworzyć podglądu; używam linku do pliku.', error);
+    }
   }, true);
 
   if (closeButton) {
