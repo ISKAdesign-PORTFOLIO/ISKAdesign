@@ -1657,3 +1657,61 @@ body.portfolio-modal-open .modal-backdrop.show {
     background-size: 18px 18px !important;
   }
 }
+
+
+/* === ZOBACZ: reveal on hover, fullscreen on click === */
+/* Domyślnie przycisk jest całkowicie schowany. */
+#portfolioCarousel .portfolio-card .portfolio-overlay .btn-portfolio {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translateY(14px) !important;
+  transition:
+    opacity .28s ease,
+    transform .28s ease,
+    visibility .28s ease,
+    filter .2s ease !important;
+}
+
+/* Na komputerze pojawia się dopiero po najechaniu na kartę. */
+@media (hover: hover) and (pointer: fine) {
+  #portfolioCarousel .portfolio-card:hover .portfolio-overlay .btn-portfolio,
+  #portfolioCarousel .portfolio-card:focus-within .portfolio-overlay .btn-portfolio {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translateY(0) !important;
+  }
+}
+
+/* Na ekranie dotykowym pierwsze dotknięcie kafelka pokazuje przycisk. */
+@media (hover: none), (pointer: coarse) {
+  #portfolioCarousel .portfolio-3d-item.is-touch-active .portfolio-overlay .btn-portfolio,
+  #portfolioCarousel .portfolio-3d-item:focus-within .portfolio-overlay .btn-portfolio {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translateY(0) !important;
+  }
+}
+
+/* Podgląd obrazu pozostaje niezależny od kafelka i zajmuje cały ekran. */
+#portfolioModal.modal.show {
+  display: block !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2050 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+}
+
+#portfolioModal .modal-close {
+  display: block !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+body.portfolio-modal-open {
+  overflow: hidden !important;
+}
