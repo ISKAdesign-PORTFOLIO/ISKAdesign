@@ -1323,3 +1323,17 @@ transform:
     display: none;
   }
 }
+
+
+/* Priorytet hover nad animacją reveal: zachowaj tilt 3D po wejściu karty. */
+#portfolioCarousel .portfolio-card.reveal-on-scroll.is-visible.coverflow-left:hover {
+  transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(calc(var(--tilt-y, 0deg) + 8deg)) translateY(-8px) scale(1.015);
+}
+
+#portfolioCarousel .portfolio-card.reveal-on-scroll.is-visible.coverflow-center:hover {
+  transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-9px) translateZ(32px) scale(1.045);
+}
+
+#portfolioCarousel .portfolio-card.reveal-on-scroll.is-visible.coverflow-right:hover {
+  transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(calc(var(--tilt-y, 0deg) - 8deg)) translateY(-8px) scale(1.015);
+}
