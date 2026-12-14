@@ -1830,9 +1830,7 @@ body.portfolio-modal-open {
 
 /* === ZOBACZ CLICK FIX: real hit area in 3D carousel === */
 /* Overlay nie przechwytuje kliknięć – tylko widoczny przycisk jest interaktywny. */
-#portfolioCarousel .portfolio-overlay {
-  pointer-events: none !important;
-}
+#portfolioCarousel .portfolio-overlay { pointer-events: auto !important; }
 
 #portfolioCarousel .portfolio-3d-item.is-hover-active .portfolio-overlay .btn-view,
 #portfolioCarousel .portfolio-3d-item.is-touch-active .portfolio-overlay .btn-view,
@@ -1848,4 +1846,33 @@ body.portfolio-modal-open {
 #portfolioCarousel .portfolio-3d-item.is-touch-active,
 #portfolioCarousel .portfolio-3d-item:focus-within {
   z-index: 80 !important;
+}
+
+
+/* === PREVIEW CLICK FIX: independent fullscreen viewer === */
+#portfolioCarousel .portfolio-overlay { pointer-events: auto !important; }
+#portfolioCarousel .portfolio-card .btn-view {
+  pointer-events: auto !important;
+  z-index: 25 !important;
+  touch-action: manipulation;
+}
+#portfolioModal.modal.portfolio-preview-open {
+  display: block !important; position: fixed !important; inset: 0 !important;
+  z-index: 3000 !important; width: 100vw !important;
+  height: 100vh !important; height: 100dvh !important;
+  margin: 0 !important; padding: 0 !important; overflow: hidden !important;
+  opacity: 1 !important; visibility: visible !important; background: #050407 !important;
+}
+#portfolioModal.modal.portfolio-preview-open .modal-dialog {
+  display: flex !important; width: 100vw !important; max-width: none !important;
+  height: 100vh !important; height: 100dvh !important; margin: 0 !important;
+  padding: 0 !important; transform: none !important; transition: none !important;
+}
+#portfolioModal.modal.portfolio-preview-open .modal-content {
+  width: 100vw !important; height: 100vh !important; height: 100dvh !important;
+  border: 0 !important; border-radius: 0 !important; background: #050407 !important;
+}
+#portfolioModal.modal.portfolio-preview-open .modal-body { width: 100% !important; height: 100% !important; }
+#portfolioModal.modal.portfolio-preview-open .modal-close {
+  z-index: 3010 !important; pointer-events: auto !important;
 }
