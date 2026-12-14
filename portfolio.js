@@ -1,70 +1,183 @@
-/* Iska Design – podgląd prac i przygotowanie sceny 3D portfolio */
+/* Iska Design – prawdziwa karuzela 3D i czysty podgląd prac */
 (() => {
   'use strict';
 
-  // Podgląd pełnego projektu w oknie modalnym.
-  document.querySelectorAll('.btn-view').forEach((button) => {
+  const carousel = document.getElementById('portfolioCarousel');
+  if (!carousel) return;
+
+  const oldInner = carousel.querySelector('.carousel-inner');
+  if (!oldInner) return;
+
+  // Zbierz wszystkie prace z dotychczasowych slajdów Bootstrapa.
+  const cards = Array.from(oldInner.querySelectorAll('.row > .col-md-4'))
+    .filter((column) => column.querySelector('.portfolio-card'));
+
+  if (!cards.length) return;
+
+  // Utwórz jedną scenę 3D. Każda praca jest osobną kartą w karuzeli.
+  const stage = document.createElement('div');
+  stage.className = 'portfolio-3d-stage';
+  stage.setAttribute('aria-label', 'Galeria projektów portfolio');
+
+  cards.forEach((column, index) => {
+    column.classList.add('portfolio-3d-item');
+    column.dataset.index = String(index);
+    column.dataset.position = 'hidden';
+    stage.appendChild(column);
+  });
+
+  oldInner.replaceWith(stage);
+
+  // Wyłącz sterowanie karuzelą Bootstrapa – strzałki obsługuje scena 3D.
+  carousel.classList.remove('carousel', 'slide');
+  carousel.removeAttribute('data-bs-ride');
+
+  const previousButton = carousel.querySelector('.carousel-control-prev');
+  const nextButton = carousel.querySelector('.carousel-control-next');
+
+  if (previousButton) {
+    previousButton.removeAttribute('data-bs-target');
+    previousButton.removeAttribute('data-bs-slide');
+    previousButton.setAttribute('aria-label', 'Poprzedni projekt');
+  }
+
+  if (nextButton) {
+    nextButton.removeAttribute('data-bs-target');
+    nextButton.removeAttribute('data-bs-slide');
+    nextButton.setAttribute('aria-label', 'Następny projekt');
+  }
+
+  let activeIndex = 0;
+  const total = cards.length;
+
+  const positionNames = {
+    0: 'center',
+    '-1': 'left',
+    1: 'right',
+    '-2': 'far-left',
+    2: 'far-right'
+  };
+
+  function updateCarousel() {
+    cards.forEach((column, index) => {
+      let delta = index - activeIndex;
+
+      // Wyznacz najkrótszy kierunek w karuzeli zapętlonej.
+      if (delta > total / 2) delta -= total;
+      if (delta < -total / 2) delta += total;
+
+      const position = positionNames[delta] || 'hidden';
+      column.dataset.position = position;
+      column.setAttribute('aria-hidden', position === 'hidden' ? 'true' : 'false');
+      column.inert = position === 'hidden';
+
+      const video = column.querySelector('video');
+      if (video) {
+        if (position === 'hidden' || position === 'far-left' || position === 'far-right') {
+          video.pause();
+        } else {
+          const playPromise = video.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {});
+          }
+        }
+      }
+    });
+  }
+
+  function goTo(index) {
+    activeIndex = (index + total) % total;
+    updateCarousel();
+  }
+
+  if (previousButton) {
+    previousButton.addEventListener('click', () => goTo(activeIndex - 1));
+  }
+
+  if (nextButton) {
+    nextButton.addEventListener('click', () => goTo(activeIndex + 1));
+  }
+
+  // Kliknięcie bocznej karty przenosi ją na środek.
+  stage.addEventListener('click', (event) => {
+    if (event.target.closest('.btn-view')) return;
+
+    const item = event.target.closest('.portfolio-3d-item');
+    if (!item) return;
+
+    const index = Number(item.dataset.index);
+    if (Number.isInteger(index)) goTo(index);
+  });
+
+  // Obsługa gestu przesunięcia na ekranach dotykowych.
+  let touchStartX = null;
+
+  stage.addEventListener('touchstart', (event) => {
+    touchStartX = event.changedTouches[0].clientX;
+  }, { passive: true });
+
+  stage.addEventListener('touchend', (event) => {
+    if (touchStartX === null) return;
+
+    const distance = event.changedTouches[0].clientX - touchStartX;
+    touchStartX = null;
+
+    if (Math.abs(distance) < 45) return;
+    if (distance < 0) goTo(activeIndex + 1);
+    else goTo(activeIndex - 1);
+  }, { passive: true });
+
+  // Otwieranie pełnowymiarowego, ostrego oryginału w oknie podglądu.
+  const modal = document.getElementById('portfolioModal');
+  const modalImage = document.getElementById('modalImage');
+  const modalVideo = document.getElementById('modalVideo');
+  const modalVideoSource = document.getElementById('modalVideoSource');
+
+  stage.querySelectorAll('.btn-view').forEach((button) => {
     button.addEventListener('click', () => {
       const type = button.dataset.type;
-      const src = button.dataset.src;
-      const modalImage = document.getElementById('modalImage');
-      const modalVideo = document.getElementById('modalVideo');
-      const modalVideoSource = document.getElementById('modalVideoSource');
+      const source = button.dataset.src;
+      const card = button.closest('.portfolio-card');
+      const cardImage = card ? card.querySelector('img') : null;
 
-      if (!modalImage || !modalVideo || !modalVideoSource) return;
+      if (modalImage) {
+        modalImage.classList.add('d-none');
+        modalImage.removeAttribute('src');
+      }
 
-      modalImage.classList.add('d-none');
-      modalVideo.classList.add('d-none');
-      modalVideo.pause();
+      if (modalVideo) {
+        modalVideo.pause();
+        modalVideo.classList.add('d-none');
+      }
 
-      if (type === 'image') {
-        modalImage.src = src;
+      if (type === 'image' && modalImage) {
+        modalImage.src = source;
+        modalImage.alt = cardImage ? cardImage.alt : 'Podgląd projektu portfolio';
         modalImage.classList.remove('d-none');
       }
 
-      if (type === 'video') {
-        modalVideoSource.src = src;
+      if (type === 'video' && modalVideo && modalVideoSource) {
+        modalVideoSource.src = source;
         modalVideo.load();
         modalVideo.classList.remove('d-none');
       }
     });
   });
 
-  const modal = document.getElementById('portfolioModal');
   if (modal) {
+    modal.addEventListener('show.bs.modal', () => {
+      document.body.classList.add('portfolio-modal-open');
+    });
+
     modal.addEventListener('hidden.bs.modal', () => {
-      const video = document.getElementById('modalVideo');
-      if (!video) return;
-      video.pause();
-      video.currentTime = 0;
+      document.body.classList.remove('portfolio-modal-open');
+
+      if (modalVideo) {
+        modalVideo.pause();
+        modalVideo.currentTime = 0;
+      }
     });
   }
 
-  // Każdy rząd zawiera trzy prace: lewą, centralną i prawą.
-  // Klasy określają ich głębię w scenie coverflow.
-  const cards = Array.from(document.querySelectorAll('#portfolioCarousel .portfolio-card'));
-
-  cards.forEach((card) => {
-    const column = card.parentElement;
-    const row = column && column.parentElement;
-    const columns = row
-      ? Array.from(row.children).filter((element) => element.querySelector('.portfolio-card'))
-      : [];
-    const position = columns.indexOf(column);
-
-    card.classList.remove('coverflow-left', 'coverflow-center', 'coverflow-right');
-
-    if (position === 0) card.classList.add('coverflow-left');
-    else if (position === 1) card.classList.add('coverflow-center');
-    else if (position === 2) card.classList.add('coverflow-right');
-
-    // Rozmyta kopia obrazu wypełnia tło ramki, a oryginał pozostaje
-    // w całości widoczny dzięki object-fit: contain.
-    const image = card.querySelector('img');
-    if (image) {
-      const source = image.currentSrc || image.src;
-      card.style.setProperty('--portfolio-card-bg', 'url("' + source + '")');
-      card.classList.add('portfolio-card--image');
-    }
-  });
+  updateCarousel();
 })();
