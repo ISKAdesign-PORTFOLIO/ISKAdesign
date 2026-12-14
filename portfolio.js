@@ -86,11 +86,10 @@
   const modalVideo = document.getElementById('modalVideo');
   const modalVideoSource = document.getElementById('modalVideoSource');
 
+  const closeButton = modal ? modal.querySelector('.modal-close') : null;
+
   function openPreview(button) {
-    if (!modal || !window.bootstrap || !window.bootstrap.Modal) {
-      console.error('Portfolio: nie znaleziono modala lub biblioteki Bootstrap.');
-      return;
-    }
+    if (!modal) return;
     const type = button.dataset.type;
     const source = button.dataset.src;
     if (!source) {
@@ -119,28 +118,52 @@
       console.error('Portfolio: nieobsługiwany typ podglądu:', type);
       return;
     }
-    window.bootstrap.Modal.getOrCreateInstance(modal).show();
+    modal.classList.add('portfolio-preview-open');
+    modal.setAttribute('aria-hidden', 'false');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    document.body.classList.add('portfolio-modal-open');
+    if (closeButton) closeButton.focus({ preventScroll: true });
   }
 
-  // Obsługa w fazie capture na dokumencie: kliknięcie jest przechwytywane
-  // zanim jakikolwiek handler karuzeli lub Bootstrap zmieni stan karty.
-  document.addEventListener('click', (event) => {
-    const button = event.target instanceof Element ? event.target.closest('.btn-view') : null;
-    if (!button || !stage.contains(button)) return;
-    event.preventDefault();
-    event.stopPropagation();
-    event.stopImmediatePropagation();
-    openPreview(button);
-  }, true);
+  function closePreview() {
+    if (!modal) return;
+    modal.classList.remove('portfolio-preview-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('portfolio-modal-open');
+    if (modalVideo) {
+      modalVideo.pause();
+      modalVideo.currentTime = 0;
+      if (modalVideoSource) modalVideoSource.removeAttribute('src');
+      modalVideo.load();
+    }
+    cards.forEach((card) => card.classList.remove('is-touch-active'));
+  }
 
-  // Kliknięcie w samą kartę (poza przyciskiem) wybiera ją / odsłania CTA na dotyku.
-  stage.addEventListener('click', (event) => {
-    if (event.target.closest('.btn-view')) return;
-    const item = event.target.closest('.portfolio-3d-item');
-    if (!item) return;
-    if (!hasHoverPointer) cards.forEach((card) => card.classList.toggle('is-touch-active', card === item));
-    const index = Number(item.dataset.index);
-    if (Number.isInteger(index)) goTo(index);
+  stage.querySelectorAll('.btn-view').forEach((button) => {
+    button.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      openPreview(button);
+    });
+  });
+
+  if (closeButton) {
+    closeButton.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      closePreview();
+    });
+  }
+  if (modal) {
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) closePreview();
+    });
+  }
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && modal && modal.classList.contains('portfolio-preview-open')) {
+      closePreview();
+    }
   });
 
   let touchStartX = null;
@@ -157,18 +180,5 @@
     else goTo(activeIndex - 1);
   }, { passive: true });
 
-  if (modal) {
-    modal.addEventListener('show.bs.modal', () => document.body.classList.add('portfolio-modal-open'));
-    modal.addEventListener('hidden.bs.modal', () => {
-      document.body.classList.remove('portfolio-modal-open');
-      if (modalVideo) {
-        modalVideo.pause();
-        modalVideo.currentTime = 0;
-        if (modalVideoSource) modalVideoSource.removeAttribute('src');
-        modalVideo.load();
-      }
-      cards.forEach((card) => card.classList.remove('is-touch-active'));
-    });
-  }
   updateCarousel();
 })();
