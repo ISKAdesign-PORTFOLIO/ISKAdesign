@@ -1570,3 +1570,90 @@ body.portfolio-modal-open .modal-backdrop.show {
     transition: none !important;
   }
 }
+
+
+/* === STRZAŁKI KARUZELI – widoczne na desktopie i telefonie === */
+#portfolioCarousel .carousel-control-prev,
+#portfolioCarousel .carousel-control-next {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  top: 50% !important;
+  bottom: auto !important;
+  width: 52px !important;
+  height: 52px !important;
+  margin: -26px 0 0 !important;
+  padding: 0 !important;
+  border: 1px solid rgba(255,255,255,.28) !important;
+  border-radius: 50% !important;
+  background: rgba(18, 12, 28, .88) !important;
+  box-shadow: 0 8px 26px rgba(0,0,0,.4), 0 0 18px rgba(168,85,241,.18);
+  backdrop-filter: blur(10px);
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  z-index: 50 !important;
+}
+
+#portfolioCarousel .carousel-control-prev {
+  left: clamp(16px, calc(50% - 540px), 320px) !important;
+  right: auto !important;
+}
+
+#portfolioCarousel .carousel-control-next {
+  right: clamp(16px, calc(50% - 540px), 320px) !important;
+  left: auto !important;
+}
+
+#portfolioCarousel .carousel-control-prev-icon,
+#portfolioCarousel .carousel-control-next-icon {
+  display: block !important;
+  width: 20px !important;
+  height: 20px !important;
+  background-size: 20px 20px !important;
+  opacity: 1 !important;
+}
+
+#portfolioCarousel .carousel-control-prev:hover,
+#portfolioCarousel .carousel-control-next:hover,
+#portfolioCarousel .carousel-control-prev:focus-visible,
+#portfolioCarousel .carousel-control-next:focus-visible {
+  background: rgba(126, 62, 177, .96) !important;
+  border-color: rgba(255,255,255,.55) !important;
+  transform: translateY(0) scale(1.08) !important;
+  outline: 2px solid rgba(220,190,255,.8);
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  #portfolioCarousel .carousel-control-prev,
+  #portfolioCarousel .carousel-control-next {
+    display: flex !important;
+    top: 50% !important;
+    bottom: auto !important;
+    width: 46px !important;
+    height: 46px !important;
+    margin-top: -23px !important;
+    background: rgba(12, 9, 20, .94) !important;
+    border: 1px solid rgba(255,255,255,.45) !important;
+    box-shadow: 0 5px 18px rgba(0,0,0,.55);
+    z-index: 60 !important;
+  }
+
+  #portfolioCarousel .carousel-control-prev {
+    left: 3px !important;
+    right: auto !important;
+  }
+
+  #portfolioCarousel .carousel-control-next {
+    right: 3px !important;
+    left: auto !important;
+  }
+
+  #portfolioCarousel .carousel-control-prev-icon,
+  #portfolioCarousel .carousel-control-next-icon {
+    width: 18px !important;
+    height: 18px !important;
+    background-size: 18px 18px !important;
+  }
+}
