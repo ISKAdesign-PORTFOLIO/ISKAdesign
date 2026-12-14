@@ -1510,7 +1510,7 @@ transform:
 
 
 /* =========================================================
-   KOREKTA MINIATUR 3D – CTA pod opisem, przy dolnej krawędzi karty
+   PORTFOLIO 3D – oddzielna strefa grafiki i dolny pasek opisu/CTA
    ========================================================= */
 
 #portfolioCarousel .portfolio-3d-item {
@@ -1518,20 +1518,26 @@ transform:
   aspect-ratio: 1.42 / 1;
 }
 
+/* Grafika zajmuje górną część karty, a nie przestrzeń pod przyciskiem. */
 #portfolioCarousel .portfolio-3d-item .portfolio-card img,
 #portfolioCarousel .portfolio-3d-item .portfolio-card video {
+  position: absolute !important;
+  inset: 0 0 auto 0 !important;
+  width: 100% !important;
+  height: 68% !important;
   padding: 0 !important;
   object-fit: cover !important;
   object-position: center;
   background: transparent !important;
+  border-radius: 0 !important;
 }
 
-/* Pionowe projekty zachowują pełną zawartość na rozmytym tle. */
+/* Pionowe grafiki: pełna zawartość na rozmytym tle w górnej strefie. */
 #portfolioCarousel .portfolio-3d-item--portrait .portfolio-card::before {
   content: "";
   position: absolute;
   z-index: 0;
-  inset: -14px;
+  inset: -14px 0 32%;
   background-image: var(--portfolio-thumbnail-bg);
   background-repeat: no-repeat;
   background-position: center;
@@ -1548,50 +1554,70 @@ transform:
   background: transparent !important;
 }
 
-/* Opis i przycisk tworzą pionowy układ przy dolnej krawędzi karty. */
+/* Dolny panel jest osobnym pasem pod grafiką. */
 #portfolioCarousel .portfolio-3d-item .portfolio-overlay {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0;
-  padding: 28px 24px 24px;
+  position: absolute !important;
+  inset: auto 0 0 0 !important;
+  height: 36% !important;
+  min-height: 112px;
+  box-sizing: border-box;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  padding: 10px 20px 14px !important;
+  border-radius: 0 0 24px 24px;
+  background: linear-gradient(to bottom, rgba(12,10,18,.84), rgba(5,4,10,.98)) !important;
   text-align: center;
 }
 
 #portfolioCarousel .portfolio-3d-item .portfolio-overlay h3,
 #portfolioCarousel .portfolio-3d-item .portfolio-overlay p {
-  align-self: center;
+  align-self: center !important;
   width: 100%;
-  text-align: center;
+  margin: 0 !important;
+  color: #fff;
+  text-align: center !important;
+  text-shadow: 0 2px 12px rgba(0,0,0,.7);
 }
 
 #portfolioCarousel .portfolio-3d-item .btn-view {
   position: static !important;
   inset: auto !important;
-  width: min(240px, 82%);
-  min-height: 56px;
-  margin: 18px 0 0 !important;
-  padding: 14px 28px !important;
-  display: flex;
+  align-self: center !important;
+  flex: 0 0 auto !important;
+  width: min(240px, 82%) !important;
+  min-height: 48px !important;
+  margin: 8px 0 0 !important;
+  padding: 10px 24px !important;
+  display: flex !important;
   align-items: center;
   justify-content: center;
-  text-align: center;
+  transform: none !important;
+  opacity: 0 !important;
+  visibility: hidden;
+  pointer-events: none;
   font-size: 15px;
   font-weight: 700;
   letter-spacing: .07em;
   border-radius: 9px;
-  opacity: 0;
-  transform: translateY(12px) !important;
-  transition: opacity .3s ease, transform .3s ease;
 }
 
-/* CTA pojawia się dopiero po najechaniu lub aktywacji karty. */
+#portfolioCarousel .portfolio-3d-item[data-position="center"].is-hover-active .portfolio-overlay,
+#portfolioCarousel .portfolio-3d-item[data-position="center"].is-touch-active .portfolio-overlay,
+#portfolioCarousel .portfolio-3d-item[data-position="center"]:focus-within .portfolio-overlay {
+  opacity: 1 !important;
+  visibility: visible;
+}
+
 #portfolioCarousel .portfolio-3d-item[data-position="center"].is-hover-active .btn-view,
 #portfolioCarousel .portfolio-3d-item[data-position="center"].is-touch-active .btn-view,
 #portfolioCarousel .portfolio-3d-item[data-position="center"]:focus-within .btn-view {
-  opacity: 1;
-  transform: translateY(0) !important;
+  opacity: 1 !important;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none !important;
 }
 
 @media (max-width: 768px) {
@@ -1600,13 +1626,20 @@ transform:
     aspect-ratio: 1.18 / 1;
   }
 
+  #portfolioCarousel .portfolio-3d-item .portfolio-card img,
+  #portfolioCarousel .portfolio-3d-item .portfolio-card video {
+    height: 62% !important;
+  }
+
   #portfolioCarousel .portfolio-3d-item .portfolio-overlay {
-    padding: 20px 16px 18px;
+    height: 42% !important;
+    min-height: 120px;
+    padding: 8px 12px 12px !important;
   }
 
   #portfolioCarousel .portfolio-3d-item .btn-view {
-    width: min(220px, 84%);
-    min-height: 52px;
-    margin-top: 14px !important;
+    width: min(220px, 84%) !important;
+    min-height: 44px !important;
+    margin-top: 6px !important;
   }
 }
