@@ -1337,3 +1337,74 @@ transform:
 #portfolioCarousel .portfolio-card.reveal-on-scroll.is-visible.coverflow-right:hover {
   transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(calc(var(--tilt-y, 0deg) - 8deg)) translateY(-8px) scale(1.015);
 }
+
+
+/* === KOREKTA PORTFOLIO 3D – bez przycinania zaokrąglonych rogów === */
+/* Dodatkowy zapas wewnątrz okna Bootstrapa dla kart powiększonych perspektywą. */
+#portfolioCarousel .carousel-inner {
+  padding-top: 30px;
+  padding-bottom: 34px;
+  margin-top: -30px;
+  margin-bottom: -34px;
+}
+
+/* Karta przycina wyłącznie obraz do własnego zaokrąglenia; bez 3D na dzieciach. */
+#portfolioCarousel .portfolio-card {
+  overflow: hidden;
+  border-radius: 20px;
+  transform-style: flat;
+  backface-visibility: visible;
+}
+
+#portfolioCarousel .portfolio-card.coverflow-left {
+  transform: perspective(1400px) rotateY(4deg) scale(0.985);
+}
+
+#portfolioCarousel .portfolio-card.coverflow-center {
+  transform: perspective(1400px) translateZ(8px) scale(1.015);
+}
+
+#portfolioCarousel .portfolio-card.coverflow-right {
+  transform: perspective(1400px) rotateY(-4deg) scale(0.985);
+}
+
+#portfolioCarousel .portfolio-card img,
+#portfolioCarousel .portfolio-card video {
+  transform: scale(1);
+  transition: transform 0.55s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+#portfolioCarousel .portfolio-card:hover img,
+#portfolioCarousel .portfolio-card:hover video {
+  transform: scale(1.035);
+}
+
+#portfolioCarousel .portfolio-card .portfolio-overlay {
+  transform: none;
+}
+
+#portfolioCarousel .portfolio-card::before {
+  border-radius: inherit;
+}
+
+/* Lżejszy tilt na komputerze – zaokrąglenia pozostają czytelne. */
+#portfolioCarousel .portfolio-card.reveal-on-scroll.is-visible.coverflow-left:hover {
+  transform: perspective(1400px) rotateX(var(--tilt-x, 0deg)) rotateY(calc(var(--tilt-y, 0deg) + 4deg)) translateY(-5px) scale(1.005);
+}
+
+#portfolioCarousel .portfolio-card.reveal-on-scroll.is-visible.coverflow-center:hover {
+  transform: perspective(1400px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-6px) translateZ(10px) scale(1.02);
+}
+
+#portfolioCarousel .portfolio-card.reveal-on-scroll.is-visible.coverflow-right:hover {
+  transform: perspective(1400px) rotateX(var(--tilt-x, 0deg)) rotateY(calc(var(--tilt-y, 0deg) - 4deg)) translateY(-5px) scale(1.005);
+}
+
+@media (max-width: 768px) {
+  #portfolioCarousel .carousel-inner {
+    padding-top: 8px;
+    padding-bottom: 8px;
+    margin-top: -8px;
+    margin-bottom: -8px;
+  }
+}
