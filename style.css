@@ -1812,3 +1812,71 @@ body.portfolio-modal-open {
     transform: translate(-50%, -50%) translateX(30%) scale(.82) !important;
   }
 }
+
+
+/* === PORTFOLIO: ostrzejsze miniatury ===
+   Bez perspektywy 3D, obrotów i skalowania całych kart.
+   Przeglądarka nie musi ponownie próbkować obrazu na pochylonej warstwie. */
+#portfolioCarousel .portfolio-3d-stage {
+  perspective: none !important;
+  perspective-origin: 50% 50% !important;
+  transform-style: flat !important;
+}
+
+#portfolioCarousel .portfolio-3d-item {
+  transform-style: flat !important;
+  will-change: opacity, left !important;
+  transition:
+    transform 0.78s cubic-bezier(0.2, 0.78, 0.22, 1),
+    opacity 0.55s ease !important;
+}
+
+#portfolioCarousel .portfolio-3d-item[data-position="center"] {
+  transform: translate(-50%, -50%) !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+#portfolioCarousel .portfolio-3d-item[data-position="left"] {
+  transform: translate(-50%, -50%) translateX(-82%) !important;
+  filter: none !important;
+  opacity: .98 !important;
+}
+
+#portfolioCarousel .portfolio-3d-item[data-position="right"] {
+  transform: translate(-50%, -50%) translateX(82%) !important;
+  filter: none !important;
+  opacity: .98 !important;
+}
+
+#portfolioCarousel .portfolio-3d-item[data-position="far-left"],
+#portfolioCarousel .portfolio-3d-item[data-position="far-right"],
+#portfolioCarousel .portfolio-3d-item[data-position="hidden"] {
+  transform: translate(-50%, -50%) !important;
+  filter: none !important;
+}
+
+#portfolioCarousel .portfolio-card img,
+#portfolioCarousel .portfolio-card video {
+  filter: none !important;
+  transform: none !important;
+  -webkit-backface-visibility: visible !important;
+  backface-visibility: visible !important;
+  image-rendering: auto !important;
+}
+
+@media (max-width: 768px) {
+  #portfolioCarousel .portfolio-3d-item[data-position="center"] {
+    transform: translate(-50%, -50%) !important;
+  }
+
+  #portfolioCarousel .portfolio-3d-item[data-position="left"] {
+    transform: translate(-50%, -50%) translateX(-30%) !important;
+    opacity: .24 !important;
+  }
+
+  #portfolioCarousel .portfolio-3d-item[data-position="right"] {
+    transform: translate(-50%, -50%) translateX(30%) !important;
+    opacity: .24 !important;
+  }
+}
