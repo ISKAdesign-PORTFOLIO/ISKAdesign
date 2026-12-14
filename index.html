@@ -628,6 +628,29 @@ oraz w  branży nieruchomości.
     </div>
   </div>
 </div>
+  <div id="cookie-banner" class="cookie-banner" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-description" hidden>
+  <h2 id="cookie-title" class="cookie-banner__title">Twoja prywatność jest ważna</h2>
+  <p id="cookie-description" class="cookie-banner__text">
+    Strona korzysta z niezbędnych mechanizmów technicznych. Za Twoją zgodą używam też Google Analytics,
+    aby sprawdzać statystyki odwiedzin i ulepszać portfolio. Możesz zaakceptować albo odrzucić analitykę.
+  </p>
+  <div class="cookie-banner__actions">
+    <button type="button" id="cookie-accept-all" class="cookie-banner__button cookie-banner__button--primary">Akceptuję wszystkie</button>
+    <button type="button" id="cookie-reject" class="cookie-banner__button cookie-banner__button--secondary">Odrzucam opcjonalne</button>
+    <button type="button" id="cookie-open-settings" class="cookie-banner__button cookie-banner__button--text">Ustawienia</button>
+  </div>
+  <div id="cookie-settings" class="cookie-settings" hidden>
+    <h3 class="cookie-settings__title">Ustawienia cookies</h3>
+    <p class="cookie-banner__text">Niezbędne – zawsze aktywne, potrzebne do działania strony i zapamiętania wyboru.</p>
+    <label class="cookie-settings__check" for="cookie-analytics">
+      <input type="checkbox" id="cookie-analytics">
+      <span><strong>Analityczne – Google Analytics</strong><br>Pomagają mi mierzyć ruch na stronie. Są uruchamiane tylko po wyrażeniu zgody.</span>
+    </label>
+    <div class="cookie-settings__actions">
+      <button type="button" id="cookie-save-settings" class="cookie-banner__button cookie-banner__button--primary">Zapisz moje wybory</button>
+    </div>
+  </div>
+</div>
 <!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
