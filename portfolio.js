@@ -70,6 +70,25 @@
     item.dataset.index = String(index);
     item.dataset.position = 'hidden';
 
+    // Miniatury pionowe zachowują cały projekt; ich tło wypełnia ramkę
+    // miękką kopią tego samego obrazu, zamiast ucinać ważną część grafiki.
+    const thumbnail = item.querySelector('.portfolio-card img');
+    if (thumbnail) {
+      const detectThumbnailShape = () => {
+        if (!thumbnail.naturalWidth || !thumbnail.naturalHeight) return;
+        if (thumbnail.naturalHeight > thumbnail.naturalWidth) {
+          item.classList.add('portfolio-3d-item--portrait');
+          const card = item.querySelector('.portfolio-card');
+          if (card) {
+            const imageUrl = thumbnail.currentSrc || thumbnail.src;
+            card.style.setProperty('--portfolio-thumbnail-bg', 'url("' + imageUrl + '")');
+          }
+        }
+      };
+      if (thumbnail.complete) detectThumbnailShape();
+      else thumbnail.addEventListener('load', detectThumbnailShape, { once: true });
+    }
+
     const button = item.querySelector('.btn-view');
     if (button) {
       // Podglądem sterujemy jawnie – bez podwójnego uruchamiania
