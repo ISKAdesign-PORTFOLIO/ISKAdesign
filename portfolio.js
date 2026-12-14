@@ -122,15 +122,19 @@
     window.bootstrap.Modal.getOrCreateInstance(modal).show();
   }
 
-  // Kliknięcie ZOBACZ jawnie otwiera okno podglądu i nie zmienia karty.
-  stage.addEventListener('click', (event) => {
-    const viewButton = event.target.closest('.btn-view');
-    if (viewButton && stage.contains(viewButton)) {
+  // Kliknięcie jest przypięte bezpośrednio do przycisku ZOBACZ.
+  // Stop propagation zapobiega jednoczesnemu uruchomieniu zmiany karty.
+  stage.querySelectorAll('.btn-view').forEach((button) => {
+    button.addEventListener('click', (event) => {
       event.preventDefault();
       event.stopPropagation();
-      openPreview(viewButton);
-      return;
-    }
+      openPreview(button);
+    });
+  });
+
+  // Kliknięcie w samą kartę (poza przyciskiem) wybiera ją / odsłania CTA na dotyku.
+  stage.addEventListener('click', (event) => {
+    if (event.target.closest('.btn-view')) return;
     const item = event.target.closest('.portfolio-3d-item');
     if (!item) return;
     if (!hasHoverPointer) cards.forEach((card) => card.classList.toggle('is-touch-active', card === item));
