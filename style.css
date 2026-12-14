@@ -1510,7 +1510,7 @@ transform:
 
 
 /* =========================================================
-   PORTFOLIO 3D – opis i przycisk na dole, bez osobnego paska
+   PORTFOLIO 3D – obraz na całej karcie, opis i CTA na samym dole
    ========================================================= */
 
 #portfolioCarousel .portfolio-3d-item {
@@ -1518,15 +1518,22 @@ transform:
   aspect-ratio: 1.42 / 1;
 }
 
+/* Obraz ponownie wypełnia CAŁĄ kartę – bez wydzielonej czarnej strefy. */
 #portfolioCarousel .portfolio-3d-item .portfolio-card img,
 #portfolioCarousel .portfolio-3d-item .portfolio-card video {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
   padding: 0 !important;
   object-fit: cover !important;
   object-position: center;
   background: transparent !important;
+  border-radius: inherit;
 }
 
-/* Pionowe projekty zachowują pełną zawartość na delikatnym tle. */
+/* Pionowe prace zachowują pełną zawartość na miękkim tle. */
 #portfolioCarousel .portfolio-3d-item--portrait .portfolio-card::before {
   content: "";
   position: absolute;
@@ -1548,11 +1555,12 @@ transform:
   background: transparent !important;
 }
 
-/* Jedna, miękka nakładka na całej grafice – bez czarnego panelu. */
+/* Delikatny gradient jest wyłącznie na dole grafiki, bez czarnego paska. */
 #portfolioCarousel .portfolio-3d-item .portfolio-overlay {
   position: absolute !important;
   inset: 0 !important;
-  height: auto !important;
+  width: 100%;
+  height: 100% !important;
   min-height: 0 !important;
   box-sizing: border-box;
   display: flex !important;
@@ -1564,9 +1572,10 @@ transform:
   border-radius: inherit;
   background: linear-gradient(
     to top,
-    rgba(5, 4, 10, .78) 0%,
-    rgba(5, 4, 10, .34) 24%,
-    transparent 58%
+    rgba(5, 4, 10, .72) 0%,
+    rgba(5, 4, 10, .38) 18%,
+    rgba(5, 4, 10, .08) 38%,
+    transparent 52%
   ) !important;
   text-align: center;
 }
@@ -1575,12 +1584,13 @@ transform:
 #portfolioCarousel .portfolio-3d-item .portfolio-overlay p {
   align-self: center !important;
   width: 100%;
-  margin: 0 0 4px !important;
+  margin: 0 0 5px !important;
   color: #fff;
   text-align: center !important;
-  text-shadow: 0 2px 12px rgba(0,0,0,.7);
+  text-shadow: 0 2px 12px rgba(0,0,0,.8);
 }
 
+/* Zwykły przycisk w układzie flex – pod opisem, nie na środku obrazu. */
 #portfolioCarousel .portfolio-3d-item .btn-view {
   position: static !important;
   inset: auto !important;
