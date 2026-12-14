@@ -66,8 +66,8 @@ modal.addEventListener('hidden.bs.modal', () => {
 
       const x = (event.clientX - rect.left) / rect.width;
       const y = (event.clientY - rect.top) / rect.height;
-      const rotateY = (x - 0.5) * 7;
-      const rotateX = (0.5 - y) * 6;
+      const rotateY = (x - 0.5) * 3.5;
+      const rotateX = (0.5 - y) * 3;
 
       card.style.setProperty('--tilt-x', rotateX.toFixed(2) + 'deg');
       card.style.setProperty('--tilt-y', rotateY.toFixed(2) + 'deg');
