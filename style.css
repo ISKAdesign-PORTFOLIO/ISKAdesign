@@ -1510,10 +1510,9 @@ transform:
 
 
 /* =========================================================
-   KOREKTA MINIATUR 3D – pełne wypełnienie karty i CTA na środku
+   KOREKTA MINIATUR 3D – CTA pod opisem, przy dolnej krawędzi karty
    ========================================================= */
 
-/* Proporcje ramki dopasowane do poziomych miniatur portfolio (ok. 3:2). */
 #portfolioCarousel .portfolio-3d-item {
   height: auto !important;
   aspect-ratio: 1.42 / 1;
@@ -1527,8 +1526,7 @@ transform:
   background: transparent !important;
 }
 
-/* Pionowe projekty nie są przycinane: pełna grafika zostaje ostra na wierzchu,
-   a rozmyta kopia tej samej miniatury wypełnia wolne miejsce w ramce. */
+/* Pionowe projekty zachowują pełną zawartość na rozmytym tle. */
 #portfolioCarousel .portfolio-3d-item--portrait .portfolio-card::before {
   content: "";
   position: absolute;
@@ -1550,9 +1548,14 @@ transform:
   background: transparent !important;
 }
 
-/* Przycisk leży na środku grafiki i ma większą szerokość. */
+/* Opis i przycisk tworzą pionowy układ przy dolnej krawędzi karty. */
 #portfolioCarousel .portfolio-3d-item .portfolio-overlay {
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  justify-content: flex-end;
+  gap: 0;
+  padding: 28px 24px 24px;
   text-align: center;
 }
 
@@ -1564,12 +1567,11 @@ transform:
 }
 
 #portfolioCarousel .portfolio-3d-item .btn-view {
-  position: absolute !important;
-  top: 50%;
-  left: 50%;
-  width: min(240px, 72%);
+  position: static !important;
+  inset: auto !important;
+  width: min(240px, 82%);
   min-height: 56px;
-  margin: 0 !important;
+  margin: 18px 0 0 !important;
   padding: 14px 28px !important;
   display: flex;
   align-items: center;
@@ -1579,13 +1581,17 @@ transform:
   font-weight: 700;
   letter-spacing: .07em;
   border-radius: 9px;
-  transform: translate(-50%, calc(-50% + 12px)) !important;
+  opacity: 0;
+  transform: translateY(12px) !important;
+  transition: opacity .3s ease, transform .3s ease;
 }
 
+/* CTA pojawia się dopiero po najechaniu lub aktywacji karty. */
 #portfolioCarousel .portfolio-3d-item[data-position="center"].is-hover-active .btn-view,
 #portfolioCarousel .portfolio-3d-item[data-position="center"].is-touch-active .btn-view,
 #portfolioCarousel .portfolio-3d-item[data-position="center"]:focus-within .btn-view {
-  transform: translate(-50%, -50%) !important;
+  opacity: 1;
+  transform: translateY(0) !important;
 }
 
 @media (max-width: 768px) {
@@ -1594,8 +1600,13 @@ transform:
     aspect-ratio: 1.18 / 1;
   }
 
+  #portfolioCarousel .portfolio-3d-item .portfolio-overlay {
+    padding: 20px 16px 18px;
+  }
+
   #portfolioCarousel .portfolio-3d-item .btn-view {
-    width: min(220px, 76%);
+    width: min(220px, 84%);
     min-height: 52px;
+    margin-top: 14px !important;
   }
 }
