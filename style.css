@@ -1725,3 +1725,90 @@ body.portfolio-modal-open {
     transform: translateY(0);
   }
 }
+
+
+/* === SHARPER PORTFOLIO + RELIABLE HOVER CTA === */
+/* Portfolio nie używa filtra blur z animacji scroll-reveal. */
+#portfolioCarousel .portfolio-card.reveal-on-scroll,
+#portfolioCarousel .portfolio-card.reveal-on-scroll.is-visible {
+  filter: none !important;
+}
+
+/* Nie przyciemniaj ani nie zmiękczaj bocznych projektów. */
+#portfolioCarousel .portfolio-3d-item[data-position="left"],
+#portfolioCarousel .portfolio-3d-item[data-position="right"] {
+  filter: none !important;
+  opacity: .98 !important;
+}
+
+#portfolioCarousel .portfolio-3d-item[data-position="left"] {
+  transform: translate(-50%, -50%) translateX(-82%) translateZ(-90px) rotateY(17deg) scale(.86) !important;
+}
+
+#portfolioCarousel .portfolio-3d-item[data-position="right"] {
+  transform: translate(-50%, -50%) translateX(82%) translateZ(-90px) rotateY(-17deg) scale(.86) !important;
+}
+
+/* Centralna karta jest większa i nie jest obracana w perspektywie. */
+#portfolioCarousel .portfolio-3d-stage {
+  height: 600px;
+}
+
+#portfolioCarousel .portfolio-3d-item {
+  width: min(660px, 52vw) !important;
+  height: 500px;
+}
+
+#portfolioCarousel .portfolio-3d-item[data-position="center"] {
+  filter: none !important;
+  transform: translate(-50%, -50%) scale(1.02) !important;
+}
+
+#portfolioCarousel .portfolio-card img,
+#portfolioCarousel .portfolio-card video {
+  filter: none !important;
+  image-rendering: auto;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* Przycisk jest ukryty, dopóki JS nie potwierdzi hovera albo dotknięcia. */
+#portfolioCarousel .portfolio-card .portfolio-overlay .btn-portfolio {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translateY(12px) !important;
+}
+
+#portfolioCarousel .portfolio-3d-item.is-hover-active .portfolio-card .portfolio-overlay .btn-portfolio,
+#portfolioCarousel .portfolio-3d-item.is-touch-active .portfolio-card .portfolio-overlay .btn-portfolio,
+#portfolioCarousel .portfolio-3d-item:focus-within .portfolio-card .portfolio-overlay .btn-portfolio {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: translateY(0) !important;
+}
+
+@media (max-width: 768px) {
+  #portfolioCarousel .portfolio-3d-stage {
+    height: min(112vw, 520px);
+    min-height: 360px;
+  }
+
+  #portfolioCarousel .portfolio-3d-item {
+    width: min(88vw, 500px) !important;
+    height: min(82vw, 430px);
+  }
+
+  #portfolioCarousel .portfolio-3d-item[data-position="center"] {
+    transform: translate(-50%, -50%) !important;
+  }
+
+  #portfolioCarousel .portfolio-3d-item[data-position="left"] {
+    transform: translate(-50%, -50%) translateX(-30%) scale(.82) !important;
+  }
+
+  #portfolioCarousel .portfolio-3d-item[data-position="right"] {
+    transform: translate(-50%, -50%) translateX(30%) scale(.82) !important;
+  }
+}
